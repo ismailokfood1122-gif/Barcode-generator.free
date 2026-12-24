@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
+import { Analytics } from '@vercel/analytics/react';
 import { Layout, type CookieConsentValue } from './components/Layout';
 import { HomePage } from './pages/HomePage';
 import { ScannerPage } from './pages/ScannerPage';
@@ -109,13 +110,16 @@ export default function App() {
   };
 
   return (
-    <Layout
-      currentPath={currentPath}
-      onNavigate={handleNavigate}
-      cookieConsent={cookieConsent}
-      onCookieChoice={handleCookieChoice}
-    >
-      {renderPage()}
-    </Layout>
+    <>
+      <Layout
+        currentPath={currentPath}
+        onNavigate={handleNavigate}
+        cookieConsent={cookieConsent}
+        onCookieChoice={handleCookieChoice}
+      >
+        {renderPage()}
+      </Layout>
+      <Analytics />
+    </>
   );
 }
