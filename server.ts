@@ -76,7 +76,7 @@ function getBaseUrl(req: express.Request): string {
     const proto = req.protocol === 'https' ? 'https' : 'http';
     return `${proto}://${host}`;
   }
-  return 'https://your-domain.example';
+  return 'https://barcode-generator-free.vercel.app';
 }
 
 function injectVerificationMeta(html: string): string {
