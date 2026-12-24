@@ -1,0 +1,218 @@
+import { ArrowRight } from 'lucide-react';
+import { QrGenerator } from '../components/QrGenerator';
+import { AdSlot } from '../components/AdSlot';
+import type { CookieConsentValue } from '../components/Layout';
+
+interface HomePageProps {
+  onNavigate: (path: string) => void;
+  cookieConsent: CookieConsentValue;
+}
+
+const PRINT_DISTANCE_ROWS = [
+  { useCase: 'Business card or badge', size: '2.0 × 2.0 cm (0.8 in)', distance: '15–20 cm (6–8 in)', format: 'SVG or 1024 px PNG' },
+  { useCase: 'Table menu or flyer', size: '3.5 × 3.5 cm (1.4 in)', distance: '30–40 cm (12–16 in)', format: 'SVG or 1024 px PNG' },
+  { useCase: 'Product packaging', size: '2.5 × 2.5 cm (1.0 in)', distance: '20–25 cm (8–10 in)', format: 'SVG (300 DPI print)' },
+  { useCase: 'Window poster or wall sign', size: '10 × 10 cm (4.0 in)', distance: '1.0 m (3.3 ft)', format: 'SVG (lossless scaling)' },
+  { useCase: 'Outdoor banner or billboard', size: '50 × 50 cm (20 in)', distance: '5.0 m (16 ft)', format: 'SVG (vector master)' },
+];
+
+export function HomePage({ onNavigate, cookieConsent }: HomePageProps) {
+  return (
+    <div className="pb-8">
+      {/* Focused Hero Intro */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-10 sm:pt-14 pb-8">
+        <div className="max-w-3xl">
+          <h1 className="text-[clamp(2rem,4vw,3.15rem)] font-bold tracking-tight text-slate-900 leading-[1.12]">
+            Create and scan QR codes right in your browser
+          </h1>
+          <p className="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
+            Generate static QR codes for websites, Wi-Fi networks, contacts, WhatsApp, email, phone numbers, and Google Maps. Customize colors, add your logo, and download high-resolution PNG, JPG, or SVG files with no sign-up required.
+          </p>
+        </div>
+      </section>
+
+      {/* Primary Interactive Tool: QR Code Generator */}
+      <QrGenerator />
+
+      {/* Clearly Separated Ad Slot (well below generator buttons) */}
+      <div className="px-4 sm:px-6 mt-14">
+        <AdSlot cookieConsent={cookieConsent} label="Advertisement" />
+      </div>
+
+      {/* Original Educational Content: How QR Codes Work */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 mt-14">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+          <div className="lg:col-span-7 space-y-5">
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
+              How QR codes work and why static codes stay reliable
+            </h2>
+            <p className="text-base text-slate-700 leading-relaxed">
+              A QR (Quick Response) code is a two-dimensional matrix barcode standardized under ISO/IEC 18004. Instead of encoding information only horizontally like a traditional retail barcode, a QR symbol stores characters in both horizontal and vertical directions inside a grid of dark and light squares called modules. Three large square finder patterns in the corners let a phone camera immediately determine orientation, tilt, and scale—even when scanned upside down or at an angle.
+            </p>
+            <p className="text-base text-slate-700 leading-relaxed">
+              Every code created with QR Smart Hub is a <strong>static QR code</strong>. That means your actual URL, Wi-Fi credentials, phone number, or vCard contact details are encoded directly into the pattern itself rather than routed through a third-party redirect link. Because nothing relies on an external shortener database, static codes never expire, require no subscription, and continue working as long as the destination website or phone number remains active.
+            </p>
+            <p className="text-base text-slate-700 leading-relaxed">
+              Before you print a batch of flyers, menus, or packaging, scan the exported file with at least two different phones (for example, one iOS device and one Android device). Print tests catch glare, low-contrast ink combinations, and overly small dimensions before they become costly mistakes.
+            </p>
+          </div>
+
+          <div className="lg:col-span-5 bg-slate-50 border border-slate-200 rounded-2xl p-6 sm:p-7 space-y-5">
+            <h3 className="text-lg font-semibold text-slate-900">
+              Need to read a QR code instead?
+            </h3>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Our built-in browser scanner lets you point your device camera or upload a saved screenshot to inspect the encoded text and verify any web link before opening it.
+            </p>
+            <a
+              href="/scanner"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('/scanner');
+              }}
+              className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-white bg-blue-700 hover:bg-blue-800 rounded-lg transition-colors"
+            >
+              <span>Open QR Code Scanner</span>
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </a>
+
+            <div className="pt-5 border-t border-slate-200 space-y-3 text-sm text-slate-700">
+              <p className="font-semibold text-slate-900">Supported formats at a glance</p>
+              <ul className="space-y-2 text-sm text-slate-600">
+                <li>01. Website URLs (http / https links)</li>
+                <li>02. Plain text notes, instructions, and codes</li>
+                <li>03. Click-to-call phone numbers</li>
+                <li>04. Pre-addressed email drafts</li>
+                <li>05. WPA, WEP, and open Wi-Fi credentials</li>
+                <li>06. Direct WhatsApp chat links</li>
+                <li>07. Contact cards in vCard 3.0 format</li>
+                <li>08. Google Maps searches, coordinates, or links</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Recommended Print Size Table */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 mt-16">
+        <div className="max-w-2xl mb-6">
+          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
+            Recommended QR code print sizes
+          </h2>
+          <p className="mt-2.5 text-base text-slate-600 leading-relaxed">
+            A dependable guideline is the <strong>10:1 scanning ratio</strong>: the width of the printed QR code should be at least one-tenth of the expected scanning distance.
+          </p>
+        </div>
+
+        <div className="overflow-x-auto border border-slate-200 rounded-xl">
+          <table className="w-full text-left border-collapse text-sm">
+            <thead className="bg-slate-50 border-b border-slate-200">
+              <tr>
+                <th className="py-3.5 px-4 font-semibold text-slate-900">Common placement</th>
+                <th className="py-3.5 px-4 font-semibold text-slate-900">Minimum printed size</th>
+                <th className="py-3.5 px-4 font-semibold text-slate-900">Typical scan distance</th>
+                <th className="py-3.5 px-4 font-semibold text-slate-900">Best download format</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-200 bg-white">
+              {PRINT_DISTANCE_ROWS.map((row) => (
+                <tr key={row.useCase} className="hover:bg-slate-50/70">
+                  <td className="py-3.5 px-4 font-medium text-slate-900">{row.useCase}</td>
+                  <td className="py-3.5 px-4 text-slate-700 tabular-nums">{row.size}</td>
+                  <td className="py-3.5 px-4 text-slate-700 tabular-nums">{row.distance}</td>
+                  <td className="py-3.5 px-4 text-slate-600">{row.format}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      {/* Practical Design & Error Correction Guide */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 mt-16">
+        <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 mb-6">
+          Best practices for reliable, scannable QR codes
+        </h2>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
+          <div className="space-y-3 border-t border-slate-200 pt-5">
+            <h3 className="text-lg font-semibold text-slate-900">
+              01. Keep strong dark-on-light contrast
+            </h3>
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+              Camera decoders identify QR modules by measuring brightness difference between the code pattern and its background. Always use a dark foreground color (such as charcoal, navy, or royal blue) on a bright, solid background (such as white or very pale slate). Inverted light-on-dark codes may fail on older scanning apps.
+            </p>
+          </div>
+
+          <div className="space-y-3 border-t border-slate-200 pt-5">
+            <h3 className="text-lg font-semibold text-slate-900">
+              02. Preserve the quiet zone border
+            </h3>
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+              The empty border surrounding the black squares—called the quiet zone—tells the scanner where the code ends and the rest of your poster begins. Avoid crowding text, borders, or photographs against the edge of the symbol. A border margin of 2 to 4 modules works well for most designs.
+            </p>
+          </div>
+
+          <div className="space-y-3 border-t border-slate-200 pt-5">
+            <h3 className="text-lg font-semibold text-slate-900">
+              03. Choose error correction carefully when adding a logo
+            </h3>
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+              QR codes use Reed–Solomon error correction so damaged or partially obscured codes can still decode cleanly. When you upload a center logo, QR Smart Hub automatically switches to Level H (up to 30% data recovery) and places a clean margin behind your image. Keep logos between 16% and 24% of total width for reliable scanning.
+            </p>
+          </div>
+
+          <div className="space-y-3 border-t border-slate-200 pt-5">
+            <h3 className="text-lg font-semibold text-slate-900">
+              04. Choose SVG for print and PNG or JPG for screens
+            </h3>
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+              Download PNG when placing a QR code in websites, slide decks, emails, or social posts. Use JPG when an older design tool specifically requires JPEG files. Whenever sending artwork to a commercial printer, poster shop, or packaging designer, choose SVG so every square renders with razor-sharp vector edges at any physical size.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Bottom Ad Slot */}
+      <div className="px-4 sm:px-6 mt-14">
+        <AdSlot cookieConsent={cookieConsent} label="Advertisement" />
+      </div>
+
+      {/* Helpful Links Row */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 mt-8">
+        <div className="bg-slate-50 border border-slate-200 rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+          <div>
+            <h2 className="text-xl font-bold text-slate-900">
+              Need step-by-step instructions or troubleshooting help?
+            </h2>
+            <p className="mt-1.5 text-sm text-slate-600 max-w-xl">
+              Explore our Help &amp; Support guide for print checklists, camera permissions, and free hosting setup instructions, or browse frequently asked questions.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3 shrink-0">
+            <a
+              href="/faq"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('/faq');
+              }}
+              className="px-4 py-2.5 text-sm font-medium text-slate-800 bg-white border border-slate-300 hover:border-blue-600 hover:text-blue-700 rounded-lg transition-colors whitespace-nowrap"
+            >
+              Read FAQ
+            </a>
+            <a
+              href="/help"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('/help');
+              }}
+              className="px-4 py-2.5 text-sm font-medium text-white bg-blue-700 hover:bg-blue-800 rounded-lg transition-colors whitespace-nowrap"
+            >
+              Help &amp; Support
+            </a>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}

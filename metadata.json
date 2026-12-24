@@ -1,0 +1,6 @@
+{
+  "name": "QR Smart Hub",
+  "description": "Free online QR code generator and scanner. Create custom QR codes for URLs, Wi-Fi, vCards, WhatsApp, email, phone, and Google Maps with logos and PNG, JPG, or SVG downloads.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
