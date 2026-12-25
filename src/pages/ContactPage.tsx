@@ -91,7 +91,7 @@ export function ContactPage() {
       try {
         data = await response.json();
       } catch {
-        // Non-JSON response (e.g., static hosting without /api backend)
+        // Non-JSON response on static hosting without /api backend
       }
 
       if (response.ok && data.delivered) {
@@ -104,28 +104,27 @@ export function ContactPage() {
         setServerResult({
           type: 'not-configured',
           message:
-            data.message ||
-            'Email delivery is not configured on this server yet, so your message was not sent automatically. You can copy your message or open it in your email app below.',
+            'Automated email delivery is currently unavailable on this host, so your message was not sent automatically. Please copy your drafted message below and resend once direct support email is active.',
         });
       } else if (response.status === 404 || response.status === 405) {
         setServerResult({
           type: 'not-configured',
           message:
-            'No email backend is connected on this hosting environment yet, so your message was not sent automatically. Please copy your message or open it in your email app below.',
+            'Direct form email delivery is currently unavailable on this host, so your message was not sent automatically. You can copy your drafted message below.',
         });
       } else {
         setServerResult({
           type: 'error',
           message:
             data.error ||
-            'We could not deliver your message right now. Please check your details and try again, or use your email app directly.',
+            'We could not deliver your message right now. Please check your details and try again shortly.',
         });
       }
     } catch {
       setServerResult({
         type: 'not-configured',
         message:
-          'Unable to reach the contact email server, so your message has not been sent. Please use the copy or email app buttons below.',
+          'Unable to reach the contact mail service right now, so your message has not been sent. Please copy your drafted message below and try again later.',
       });
     } finally {
       setSubmitting(false);
@@ -134,9 +133,11 @@ export function ContactPage() {
 
   const formattedDraft = `Name: ${values.fullName.trim()}\nEmail: ${values.email.trim()}\nSubject: ${values.subject.trim()}\n\n${values.message.trim()}`;
 
-  const mailtoHref = `mailto:${encodeURIComponent(SITE_CONFIG.contactEmail)}?subject=${encodeURIComponent(
-    values.subject.trim() || `${SITE_CONFIG.brandName} Inquiry`
-  )}&body=${encodeURIComponent(formattedDraft)}`;
+  const mailtoHref = SITE_CONFIG.contactEmail
+    ? `mailto:${encodeURIComponent(SITE_CONFIG.contactEmail)}?subject=${encodeURIComponent(
+        values.subject.trim() || `${SITE_CONFIG.brandName} Inquiry`
+      )}&body=${encodeURIComponent(formattedDraft)}`
+    : null;
 
   const handleCopyDraft = async () => {
     try {
@@ -156,25 +157,34 @@ export function ContactPage() {
             Contact Us
           </h1>
           <p className="text-base text-slate-600 leading-relaxed">
-            Use this form to report a technical bug, request a feature, or ask a question about privacy and site policies. We never store your message in public databases or share your email address with advertisers.
+            Use this form to share feedback, report a technical issue, request a new QR guide, or ask a question about privacy and site policies. We do not publish your details or share inquiries with advertisers.
           </p>
 
-          <div className="border-t border-slate-200 pt-5 space-y-3 text-sm text-slate-700">
+          <div className="border-t border-slate-200 pt-5 space-y-4 text-sm text-slate-700">
             <div>
-              <p className="font-semibold text-slate-900">Direct email address</p>
-              <a
-                href={`mailto:${SITE_CONFIG.contactEmail}`}
-                className="text-blue-700 hover:underline break-all"
-              >
-                {SITE_CONFIG.contactEmail}
-              </a>
+              <p className="font-semibold text-slate-900">Helpful topics to include</p>
+              <ul className="mt-1.5 list-disc pl-5 space-y-1 text-slate-600 text-xs sm:text-sm">
+                <li>Your device and browser (for example, iPhone Safari or Android Chrome)</li>
+                <li>Which QR type or scanner mode you used</li>
+                <li>Any error message or scanning issue you observed</li>
+              </ul>
             </div>
-            <div>
-              <p className="font-semibold text-slate-900">Note for site owners</p>
-              <p className="text-xs text-slate-600 leading-relaxed mt-1">
-                To enable real server-side email delivery from this form, set <code className="font-mono bg-slate-100 px-1 rounded">RESEND_API_KEY</code>, <code className="font-mono bg-slate-100 px-1 rounded">CONTACT_TO_EMAIL</code>, and <code className="font-mono bg-slate-100 px-1 rounded">CONTACT_FROM_EMAIL</code> in your server environment variables. Until configured, this form clearly alerts visitors instead of pretending messages were delivered.
-              </p>
-            </div>
+
+            {SITE_CONFIG.contactEmail && (
+              <div>
+                <p className="font-semibold text-slate-900">Direct email address</p>
+                <a
+                  href={`mailto:${SITE_CONFIG.contactEmail}`}
+                  className="text-blue-700 hover:underline break-all"
+                >
+                  {SITE_CONFIG.contactEmail}
+                </a>
+              </div>
+            )}
+
+            <p className="text-xs text-slate-500 leading-relaxed">
+              Please do not include sensitive passwords, Wi-Fi keys, or private payment details in contact messages.
+            </p>
           </div>
         </div>
 
@@ -226,7 +236,7 @@ export function ContactPage() {
                   required
                   value={values.email}
                   onChange={(e) => handleChange('email', e.target.value)}
-                  placeholder="you@example.com"
+                  placeholder="you@domain.com"
                   autoComplete="email"
                   aria-invalid={Boolean(errors.email)}
                   className={inputClass}
@@ -312,13 +322,15 @@ export function ContactPage() {
                     {copiedDraft ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
                     <span>{copiedDraft ? 'Message Copied' : 'Copy Message'}</span>
                   </button>
-                  <a
-                    href={mailtoHref}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-white bg-blue-700 hover:bg-blue-800 rounded-lg transition-colors"
-                  >
-                    <Mail className="w-3.5 h-3.5" />
-                    <span>Open in Email App</span>
-                  </a>
+                  {mailtoHref && (
+                    <a
+                      href={mailtoHref}
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-white bg-blue-700 hover:bg-blue-800 rounded-lg transition-colors"
+                    >
+                      <Mail className="w-3.5 h-3.5" />
+                      <span>Open in Email App</span>
+                    </a>
+                  )}
                 </div>
               </div>
             )}

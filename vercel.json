@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/((?!api/|assets/|ads\\.txt$|sitemap\\.xml$|robots\\.txt$|favicon\\.ico$).*)",
+      "destination": "/index.html"
+    }
+  ]
+}

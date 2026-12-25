@@ -18,6 +18,12 @@ const FAQ_ITEMS: FaqItem[] = [
   },
   {
     category: 'Generator',
+    question: 'Can I edit a QR code after printing it?',
+    answer:
+      'Static QR codes cannot be edited once downloaded or printed because the destination data is baked into the squares. If you link to a page on your own website (for example, /menu), you can update the page content at that URL anytime without reprinting the code.',
+  },
+  {
+    category: 'Generator',
     question: 'Do I need to create an account or pay to download SVG files?',
     answer:
       'No registration is required. You can generate and download QR codes in PNG, JPG, and lossless vector SVG formats directly in your browser without creating an account.',
@@ -38,7 +44,13 @@ const FAQ_ITEMS: FaqItem[] = [
     category: 'Customization',
     question: 'Why does the generator warn me about low contrast colors?',
     answer:
-      'Phone cameras detect QR patterns by comparing dark modules against a light background. Low-contrast combinations (like yellow on white or light gray on cream) fail to scan in dim light or on older devices. Stick to dark foreground colors on a white or very pale background.',
+      'Phone cameras detect QR patterns by measuring brightness difference between dark modules and a light background. Low-contrast combinations (like yellow on white or light gray on cream) fail to scan in dim light or on older devices. Stick to dark foreground colors on a white or very pale background.',
+  },
+  {
+    category: 'Customization',
+    question: 'How long can a text or vCard QR code be?',
+    answer:
+      'The QR standard supports large payloads (up to several thousand characters), but longer content creates much denser grids with tiny squares. For fast, reliable camera scanning—especially when printed small—keep URLs concise and include only essential fields in vCard contact cards.',
   },
   {
     category: 'Scanner',
@@ -51,6 +63,12 @@ const FAQ_ITEMS: FaqItem[] = [
     question: 'What if my device has no camera or blocks camera access?',
     answer:
       'Switch to the "Upload Image" tab inside the QR Code Scanner. You can drag and drop or select a saved photo or screenshot (PNG, JPG, WebP, or GIF) to decode it locally.',
+  },
+  {
+    category: 'Scanner',
+    question: 'How do I know if a scanned link is safe to open?',
+    answer:
+      'Always read the full domain name shown in the result panel before clicking Open Link. Watch for lookalike spellings or unexpected redirects. Our scanner automatically blocks dangerous link schemes such as javascript: and data:.',
   },
   {
     category: 'Privacy',
@@ -66,9 +84,9 @@ const FAQ_ITEMS: FaqItem[] = [
   },
   {
     category: 'Legal & Ads',
-    question: 'Does QR Smart Hub use advertising cookies?',
+    question: 'Does QR Smart Hub use analytics or advertising cookies?',
     answer:
-      'Essential browser storage is used only to remember your cookie choice. If advertising services such as Google AdSense are enabled by the site owner, optional advertising cookies are disclosed in our Cookie Policy and Privacy Policy and can be managed at any time.',
+      'Essential browser storage is used strictly to remember your cookie banner preference. This website also integrates Google Tag Manager and Google AdSense scripts for measurement and advertising; you can review full disclosures and update your cookie preference anytime in our Cookie Policy and Privacy Policy.',
   },
 ];
 
@@ -197,6 +215,21 @@ export function FaqPage({ onNavigate, cookieConsent }: FaqPageProps) {
       </div>
 
       <AdSlot cookieConsent={cookieConsent} label="Advertisement" />
+
+      <div className="text-sm text-slate-600 text-center">
+        Looking for detailed tutorials? Read our{' '}
+        <a
+          href="/guides"
+          onClick={(e) => {
+            e.preventDefault();
+            onNavigate('/guides');
+          }}
+          className="text-blue-700 underline underline-offset-2"
+        >
+          QR Code Guides &amp; Tutorials
+        </a>
+        .
+      </div>
     </div>
   );
 }

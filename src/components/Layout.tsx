@@ -15,7 +15,7 @@ interface LayoutProps {
 const NAV_LINKS = [
   { label: 'Generator', path: '/' },
   { label: 'Scanner', path: '/scanner' },
-  { label: 'Help', path: '/help' },
+  { label: 'Guides', path: '/guides' },
   { label: 'FAQ', path: '/faq' },
   { label: 'Contact', path: '/contact' },
 ];
@@ -64,7 +64,7 @@ export function Layout({
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-slate-900">
+    <div className="min-h-screen flex flex-col bg-white text-slate-900 overflow-x-clip">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:bg-blue-700 focus:text-white focus:rounded-lg focus:text-sm focus:font-medium"
@@ -158,6 +158,7 @@ export function Layout({
           >
             {[
               ...NAV_LINKS,
+              { label: 'Help & Support', path: '/help' },
               { label: 'About Us', path: '/about' },
               { label: 'Privacy Policy', path: '/privacy-policy' },
               { label: 'Terms & Conditions', path: '/terms' },
@@ -232,6 +233,11 @@ export function Layout({
                 <li>
                   <a href="/scanner" onClick={(e) => handleLinkClick(e, '/scanner')} className="hover:text-blue-700 transition-colors">
                     QR Code Scanner
+                  </a>
+                </li>
+                <li>
+                  <a href="/guides" onClick={(e) => handleLinkClick(e, '/guides')} className="hover:text-blue-700 transition-colors">
+                    QR Guides &amp; Tutorials
                   </a>
                 </li>
                 <li>

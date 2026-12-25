@@ -173,7 +173,75 @@ export function HomePage({ onNavigate, cookieConsent }: HomePageProps) {
         </div>
       </section>
 
-      {/* Bottom Ad Slot */}
+      {/* In-depth Guides & Tutorials Preview */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 mt-16">
+        <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-6">
+          <div className="max-w-2xl">
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
+              In-depth QR code guides &amp; tutorials
+            </h2>
+            <p className="mt-2 text-base text-slate-600 leading-relaxed">
+              Practical reference articles covering static vs. dynamic architecture, print production, error correction, and public scanning safety.
+            </p>
+          </div>
+          <a
+            href="/guides"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('/guides');
+            }}
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-blue-700 hover:text-blue-900 whitespace-nowrap shrink-0"
+          >
+            <span>Browse all guides</span>
+            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+          </a>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {[
+            {
+              title: 'Static vs. Dynamic QR Codes',
+              summary: 'Compare permanence, privacy, editing flexibility, and why static codes stay dependable long after printing.',
+              href: '/guides',
+            },
+            {
+              title: 'Print-Ready Design Checklist',
+              summary: 'Learn when to export SVG vs. PNG, how to avoid glossy glare, and how the 10:1 scanning distance ratio works.',
+              href: '/guides',
+            },
+            {
+              title: 'Common Use-Case Walkthroughs',
+              summary: 'Step-by-step setups for guest Wi-Fi cards, vCard business cards, WhatsApp support, menus, and map pins.',
+              href: '/guides',
+            },
+          ].map((guide) => (
+            <a
+              key={guide.title}
+              href={guide.href}
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate(guide.href);
+              }}
+              className="group bg-white border border-slate-200 hover:border-blue-400 rounded-xl p-6 transition-colors flex flex-col justify-between gap-4"
+            >
+              <div className="space-y-2">
+                <h3 className="text-base font-semibold text-slate-900 group-hover:text-blue-700 transition-colors">
+                  {guide.title}
+                </h3>
+                <p className="text-sm text-slate-600 leading-relaxed">
+                  {guide.summary}
+                </p>
+              </div>
+              <span className="inline-flex items-center gap-1 text-sm font-medium text-blue-700">
+                <span>Read guide</span>
+                <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+              </span>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      {/* Bottom Ad Slot (renders only when a live unit ID is configured) */}
       <div className="px-4 sm:px-6 mt-14">
         <AdSlot cookieConsent={cookieConsent} label="Advertisement" />
       </div>
@@ -186,7 +254,7 @@ export function HomePage({ onNavigate, cookieConsent }: HomePageProps) {
               Need step-by-step instructions or troubleshooting help?
             </h2>
             <p className="mt-1.5 text-sm text-slate-600 max-w-xl">
-              Explore our Help &amp; Support guide for print checklists, camera permissions, and free hosting setup instructions, or browse frequently asked questions.
+              Explore our Help &amp; Support guide for print checklists and camera permission tips, or browse frequently asked questions.
             </p>
           </div>
           <div className="flex flex-wrap gap-3 shrink-0">

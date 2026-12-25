@@ -14,6 +14,7 @@ const isProduction = process.env.NODE_ENV === 'production';
 const SITEMAP_PATHS = [
   { path: '/', changefreq: 'weekly', priority: '1.0' },
   { path: '/scanner', changefreq: 'monthly', priority: '0.9' },
+  { path: '/guides', changefreq: 'monthly', priority: '0.9' },
   { path: '/about', changefreq: 'monthly', priority: '0.7' },
   { path: '/contact', changefreq: 'monthly', priority: '0.7' },
   { path: '/faq', changefreq: 'monthly', priority: '0.8' },

@@ -1,15 +1,17 @@
 export const SITE_CONFIG = {
   brandName: 'QR Smart Hub',
   tagline: 'Free browser-based QR code generator and scanner.',
-  siteUrl: (import.meta.env.VITE_SITE_URL as string | undefined)?.trim() || '',
+  siteUrl:
+    (import.meta.env.VITE_SITE_URL as string | undefined)?.trim() ||
+    'https://barcode-generator-free.vercel.app',
   contactEmail:
-    (import.meta.env.VITE_CONTACT_EMAIL as string | undefined)?.trim() ||
-    'support@your-domain.example',
+    (import.meta.env.VITE_CONTACT_EMAIL as string | undefined)?.trim() || '',
   adsenseClient:
     (import.meta.env.VITE_GOOGLE_ADSENSE_CLIENT as string | undefined)?.trim() || '',
-  lastUpdated: 'December 23, 2026',
-  legalEntityNote: 'QR Smart Hub (Replace with your legal name or registered business name before launch)',
-  jurisdictionNote: 'Replace with your country or state jurisdiction before publishing',
+  gtmContainerId: 'GTM-P5XPQM3D',
+  adsensePublisherId: 'ca-pub-5842816959161128',
+  lastUpdated: 'December 24, 2026',
+  operatorName: 'QR Smart Hub',
 };
 
 export interface PageMeta {
@@ -31,6 +33,12 @@ export const PAGE_META: Record<string, PageMeta> = {
     description:
       'Scan QR codes directly in your browser using your device camera or by uploading an image. Inspect links safely before opening and copy decoded text with one click.',
   },
+  '/guides': {
+    path: '/guides',
+    title: 'QR Code Guides & Tutorials | QR Smart Hub',
+    description:
+      'Detailed tutorials on static vs. dynamic QR codes, print resolution and sizing, error correction levels, logo placement, safe scanning, and real-world business setups.',
+  },
   '/about': {
     path: '/about',
     title: 'About Us | QR Smart Hub',
@@ -41,7 +49,7 @@ export const PAGE_META: Record<string, PageMeta> = {
     path: '/contact',
     title: 'Contact Us | QR Smart Hub',
     description:
-      'Send feedback, report a technical issue, or ask questions about QR Smart Hub using our contact form or direct email information.',
+      'Send feedback, report a technical issue, or ask questions about QR Smart Hub using our validated contact form.',
   },
   '/faq': {
     path: '/faq',
@@ -59,13 +67,13 @@ export const PAGE_META: Record<string, PageMeta> = {
     path: '/privacy-policy',
     title: 'Privacy Policy | QR Smart Hub',
     description:
-      'Accurate privacy policy explaining local in-browser QR processing, camera usage, contact form handling, cookies, and optional Google AdSense advertising disclosures.',
+      'Accurate privacy policy explaining local in-browser QR processing, camera usage, contact form handling, Google Tag Manager, cookies, and Google AdSense disclosures.',
   },
   '/terms': {
     path: '/terms',
     title: 'Terms and Conditions | QR Smart Hub',
     description:
-      'Terms and conditions governing use of the QR Smart Hub website, QR generator, scanner, intellectual property, acceptable use, and liability limitations.',
+      'Terms and conditions governing use of the QR Smart Hub website, QR generator, scanner, acceptable use, and liability limitations.',
   },
   '/disclaimer': {
     path: '/disclaimer',
@@ -77,7 +85,7 @@ export const PAGE_META: Record<string, PageMeta> = {
     path: '/cookie-policy',
     title: 'Cookie Policy | QR Smart Hub',
     description:
-      'Detailed explanation of essential local storage preferences, optional advertising cookies, and how to manage or withdraw consent on QR Smart Hub.',
+      'Detailed explanation of essential local storage preferences, optional advertising and measurement cookies, and how to manage consent on QR Smart Hub.',
   },
 };
 

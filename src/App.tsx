@@ -1,23 +1,45 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, lazy, Suspense } from 'react';
 import { Layout, type CookieConsentValue } from './components/Layout';
 import { HomePage } from './pages/HomePage';
-import { ScannerPage } from './pages/ScannerPage';
-import { AboutPage } from './pages/AboutPage';
-import { ContactPage } from './pages/ContactPage';
-import { FaqPage } from './pages/FaqPage';
-import { HelpPage } from './pages/HelpPage';
-import {
-  PrivacyPolicyPage,
-  TermsPage,
-  DisclaimerPage,
-  CookiePolicyPage,
-} from './pages/LegalPages';
+
+// Lazy-load secondary routes to improve initial Home page load speed
+const ScannerPage = lazy(() =>
+  import('./pages/ScannerPage').then((m) => ({ default: m.ScannerPage }))
+);
+const GuidesPage = lazy(() =>
+  import('./pages/GuidesPage').then((m) => ({ default: m.GuidesPage }))
+);
+const AboutPage = lazy(() =>
+  import('./pages/AboutPage').then((m) => ({ default: m.AboutPage }))
+);
+const ContactPage = lazy(() =>
+  import('./pages/ContactPage').then((m) => ({ default: m.ContactPage }))
+);
+const FaqPage = lazy(() =>
+  import('./pages/FaqPage').then((m) => ({ default: m.FaqPage }))
+);
+const HelpPage = lazy(() =>
+  import('./pages/HelpPage').then((m) => ({ default: m.HelpPage }))
+);
+const PrivacyPolicyPage = lazy(() =>
+  import('./pages/LegalPages').then((m) => ({ default: m.PrivacyPolicyPage }))
+);
+const TermsPage = lazy(() =>
+  import('./pages/LegalPages').then((m) => ({ default: m.TermsPage }))
+);
+const DisclaimerPage = lazy(() =>
+  import('./pages/LegalPages').then((m) => ({ default: m.DisclaimerPage }))
+);
+const CookiePolicyPage = lazy(() =>
+  import('./pages/LegalPages').then((m) => ({ default: m.CookiePolicyPage }))
+);
 
 const COOKIE_STORAGE_KEY = 'qr_smart_hub_cookie_consent';
 
 const VALID_PATHS = new Set([
   '/',
   '/scanner',
+  '/guides',
   '/about',
   '/contact',
   '/faq',
@@ -31,6 +53,14 @@ const VALID_PATHS = new Set([
 function normalizePath(pathname: string): string {
   const cleaned = pathname.replace(/\/+$/, '') || '/';
   return VALID_PATHS.has(cleaned) ? cleaned : '/';
+}
+
+function PageLoadingFallback() {
+  return (
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-16 text-center text-sm text-slate-500">
+      Loading page...
+    </div>
+  );
 }
 
 export default function App() {
@@ -81,6 +111,8 @@ export default function App() {
     switch (currentPath) {
       case '/scanner':
         return <ScannerPage onNavigate={handleNavigate} cookieConsent={cookieConsent} />;
+      case '/guides':
+        return <GuidesPage onNavigate={handleNavigate} cookieConsent={cookieConsent} />;
       case '/about':
         return <AboutPage onNavigate={handleNavigate} />;
       case '/contact':
@@ -115,7 +147,9 @@ export default function App() {
       cookieConsent={cookieConsent}
       onCookieChoice={handleCookieChoice}
     >
-      {renderPage()}
+      <Suspense fallback={<PageLoadingFallback />}>
+        {renderPage()}
+      </Suspense>
     </Layout>
   );
 }
