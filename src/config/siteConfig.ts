@@ -9,7 +9,7 @@ export const SITE_CONFIG = {
   adsenseClient:
     (import.meta.env.VITE_GOOGLE_ADSENSE_CLIENT as string | undefined)?.trim() || '',
   gtmContainerId: 'GTM-P5XPQM3D',
-  adsensePublisherId: 'ca-pub-5842816959161128',
+  adsensePublisherId: 'ca-pub-3549005734468126',
   lastUpdated: 'December 24, 2026',
   operatorName: 'QR Smart Hub',
 };
