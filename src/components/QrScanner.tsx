@@ -1,5 +1,4 @@
 import { useState, useRef, useEffect, useCallback, type ChangeEvent, type DragEvent } from 'react';
-import jsQR from 'jsqr';
 import {
   Camera,
   CameraOff,
@@ -14,6 +13,19 @@ import {
 import { detectQrPayloadType, evaluateScannedLink } from '../utils/urlSafety';
 
 type ScanMode = 'camera' | 'upload';
+
+type JsQrDecoder = typeof import('jsqr').default;
+
+let jsQrPromise: Promise<JsQrDecoder> | null = null;
+
+// Load the QR decoding library on demand so it is code-split out of the
+// main bundle and only downloaded when the user actually scans a code.
+function loadJsQr(): Promise<JsQrDecoder> {
+  if (!jsQrPromise) {
+    jsQrPromise = import('jsqr').then((module) => module.default);
+  }
+  return jsQrPromise;
+}
 
 interface ScanResult {
   raw: string;
@@ -67,7 +79,7 @@ export function QrScanner() {
     };
   }, [uploadPreviewUrl]);
 
-  const scanVideoFrame = useCallback(() => {
+  const scanVideoFrame = useCallback((jsQR: JsQrDecoder) => {
     const video = videoRef.current;
     const canvas = canvasRef.current;
     if (!video || !canvas || !streamRef.current) return;
@@ -101,7 +113,7 @@ export function QrScanner() {
       }
     }
 
-    rafRef.current = requestAnimationFrame(scanVideoFrame);
+    rafRef.current = requestAnimationFrame(() => scanVideoFrame(jsQR));
   }, [stopCamera]);
 
   const startCamera = useCallback(
@@ -120,6 +132,7 @@ export function QrScanner() {
 
       setCameraPermissionStep('requesting');
       try {
+        const jsQR = await loadJsQr();
         const stream = await navigator.mediaDevices.getUserMedia({
           video: { facingMode: { ideal: requestedFacing } },
           audio: false,
@@ -134,7 +147,7 @@ export function QrScanner() {
             videoRef.current.play().catch(() => {
               // Autoplay handled by playsInline + muted
             });
-            rafRef.current = requestAnimationFrame(scanVideoFrame);
+            rafRef.current = requestAnimationFrame(() => scanVideoFrame(jsQR));
           }
         });
       } catch (err) {
@@ -186,8 +199,9 @@ export function QrScanner() {
     setIsDecodingImage(true);
 
     const img = new Image();
-    img.onload = () => {
+    img.onload = async () => {
       try {
+        const jsQR = await loadJsQr();
         const canvas = document.createElement('canvas');
         const maxDim = 1400;
         const scale = Math.min(1, maxDim / Math.max(img.naturalWidth, img.naturalHeight));
