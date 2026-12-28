@@ -1,6 +1,11 @@
 import { useState, useEffect, type ReactNode } from 'react';
 import { Menu, X } from 'lucide-react';
-import { SITE_CONFIG, PAGE_META, getCanonicalOrigin } from '../config/siteConfig';
+import {
+  SITE_CONFIG,
+  PAGE_META,
+  NOT_FOUND_META,
+  getCanonicalOrigin,
+} from '../config/siteConfig';
 
 export type CookieConsentValue = 'accepted' | 'essential' | null;
 
@@ -31,7 +36,7 @@ export function Layout({
 
   // Sync page title, description, OpenGraph, and canonical URL on route changes
   useEffect(() => {
-    const meta = PAGE_META[currentPath] || PAGE_META['/'];
+    const meta = PAGE_META[currentPath] || NOT_FOUND_META;
     document.title = meta.title;
 
     const setMeta = (selector: string, content: string) => {
@@ -307,7 +312,10 @@ export function Layout({
           </div>
 
           <div className="mt-10 pt-6 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs text-slate-500">
-            <p>&copy; {new Date().getFullYear()} {SITE_CONFIG.brandName}. All rights reserved.</p>
+            <p suppressHydrationWarning>
+              &copy; {new Date().getFullYear()} {SITE_CONFIG.brandName}. All
+              rights reserved.
+            </p>
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
               <span>Last updated: {SITE_CONFIG.lastUpdated}</span>
               <span aria-hidden="true">·</span>

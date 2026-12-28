@@ -89,6 +89,13 @@ export const PAGE_META: Record<string, PageMeta> = {
   },
 };
 
+export const NOT_FOUND_META: PageMeta = {
+  path: '/404',
+  title: 'Page Not Found | QR Smart Hub',
+  description:
+    'The page you are looking for does not exist on QR Smart Hub. Create or scan a QR code, or browse our QR code guides.',
+};
+
 export function getCanonicalOrigin(): string {
   if (SITE_CONFIG.siteUrl) {
     return SITE_CONFIG.siteUrl.replace(/\/+$/, '');

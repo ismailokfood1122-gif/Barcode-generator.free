@@ -1,42 +1,23 @@
-import { useState, useEffect, useCallback, lazy, Suspense } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { Layout, type CookieConsentValue } from './components/Layout';
 import { HomePage } from './pages/HomePage';
-
-// Lazy-load secondary routes to improve initial Home page load speed
-const ScannerPage = lazy(() =>
-  import('./pages/ScannerPage').then((m) => ({ default: m.ScannerPage }))
-);
-const GuidesPage = lazy(() =>
-  import('./pages/GuidesPage').then((m) => ({ default: m.GuidesPage }))
-);
-const AboutPage = lazy(() =>
-  import('./pages/AboutPage').then((m) => ({ default: m.AboutPage }))
-);
-const ContactPage = lazy(() =>
-  import('./pages/ContactPage').then((m) => ({ default: m.ContactPage }))
-);
-const FaqPage = lazy(() =>
-  import('./pages/FaqPage').then((m) => ({ default: m.FaqPage }))
-);
-const HelpPage = lazy(() =>
-  import('./pages/HelpPage').then((m) => ({ default: m.HelpPage }))
-);
-const PrivacyPolicyPage = lazy(() =>
-  import('./pages/LegalPages').then((m) => ({ default: m.PrivacyPolicyPage }))
-);
-const TermsPage = lazy(() =>
-  import('./pages/LegalPages').then((m) => ({ default: m.TermsPage }))
-);
-const DisclaimerPage = lazy(() =>
-  import('./pages/LegalPages').then((m) => ({ default: m.DisclaimerPage }))
-);
-const CookiePolicyPage = lazy(() =>
-  import('./pages/LegalPages').then((m) => ({ default: m.CookiePolicyPage }))
-);
+import { ScannerPage } from './pages/ScannerPage';
+import { GuidesPage } from './pages/GuidesPage';
+import { AboutPage } from './pages/AboutPage';
+import { ContactPage } from './pages/ContactPage';
+import { FaqPage } from './pages/FaqPage';
+import { HelpPage } from './pages/HelpPage';
+import {
+  PrivacyPolicyPage,
+  TermsPage,
+  DisclaimerPage,
+  CookiePolicyPage,
+} from './pages/LegalPages';
+import { NotFoundPage } from './pages/NotFoundPage';
 
 const COOKIE_STORAGE_KEY = 'qr_smart_hub_cookie_consent';
 
-const VALID_PATHS = new Set([
+export const VALID_PATHS = new Set([
   '/',
   '/scanner',
   '/guides',
@@ -50,35 +31,38 @@ const VALID_PATHS = new Set([
   '/cookie-policy',
 ]);
 
-function normalizePath(pathname: string): string {
-  const cleaned = pathname.replace(/\/+$/, '') || '/';
-  return VALID_PATHS.has(cleaned) ? cleaned : '/';
+export function normalizePath(pathname: string): string {
+  // Strip trailing slashes (except root). Unknown paths are preserved so
+  // they render the Not Found page instead of silently showing the homepage.
+  return pathname.replace(/\/+$/, '') || '/';
 }
 
-function PageLoadingFallback() {
-  return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-16 text-center text-sm text-slate-500">
-      Loading page...
-    </div>
-  );
+interface AppProps {
+  initialPath?: string;
 }
 
-export default function App() {
+export default function App({ initialPath }: AppProps) {
   const [currentPath, setCurrentPath] = useState<string>(() => {
+    if (initialPath) return normalizePath(initialPath);
     if (typeof window === 'undefined') return '/';
     return normalizePath(window.location.pathname);
   });
 
-  const [cookieConsent, setCookieConsent] = useState<CookieConsentValue>(() => {
-    if (typeof window === 'undefined') return null;
+  // Start as null on server AND first client render so prerendered HTML
+  // hydrates without mismatch; the saved choice loads right after mount.
+  const [cookieConsent, setCookieConsent] =
+    useState<CookieConsentValue>(null);
+
+  useEffect(() => {
     try {
       const saved = window.localStorage.getItem(COOKIE_STORAGE_KEY);
-      if (saved === 'accepted' || saved === 'essential') return saved;
+      if (saved === 'accepted' || saved === 'essential') {
+        setCookieConsent(saved);
+      }
     } catch {
       // Storage unavailable
     }
-    return null;
-  });
+  }, []);
 
   useEffect(() => {
     const handlePopState = () => {
@@ -98,27 +82,42 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
-  const handleCookieChoice = useCallback((value: Exclude<CookieConsentValue, null>) => {
-    setCookieConsent(value);
-    try {
-      window.localStorage.setItem(COOKIE_STORAGE_KEY, value);
-    } catch {
-      // Ignore storage errors
-    }
-  }, []);
+  const handleCookieChoice = useCallback(
+    (value: Exclude<CookieConsentValue, null>) => {
+      setCookieConsent(value);
+      try {
+        window.localStorage.setItem(COOKIE_STORAGE_KEY, value);
+      } catch {
+        // Ignore storage errors
+      }
+    },
+    []
+  );
 
   const renderPage = () => {
     switch (currentPath) {
       case '/scanner':
-        return <ScannerPage onNavigate={handleNavigate} cookieConsent={cookieConsent} />;
+        return (
+          <ScannerPage
+            onNavigate={handleNavigate}
+            cookieConsent={cookieConsent}
+          />
+        );
       case '/guides':
-        return <GuidesPage onNavigate={handleNavigate} cookieConsent={cookieConsent} />;
+        return (
+          <GuidesPage
+            onNavigate={handleNavigate}
+            cookieConsent={cookieConsent}
+          />
+        );
       case '/about':
         return <AboutPage onNavigate={handleNavigate} />;
       case '/contact':
         return <ContactPage />;
       case '/faq':
-        return <FaqPage onNavigate={handleNavigate} cookieConsent={cookieConsent} />;
+        return (
+          <FaqPage onNavigate={handleNavigate} cookieConsent={cookieConsent} />
+        );
       case '/help':
         return <HelpPage onNavigate={handleNavigate} />;
       case '/privacy-policy':
@@ -135,8 +134,11 @@ export default function App() {
           />
         );
       case '/':
+        return (
+          <HomePage onNavigate={handleNavigate} cookieConsent={cookieConsent} />
+        );
       default:
-        return <HomePage onNavigate={handleNavigate} cookieConsent={cookieConsent} />;
+        return <NotFoundPage onNavigate={handleNavigate} />;
     }
   };
 
@@ -147,9 +149,7 @@ export default function App() {
       cookieConsent={cookieConsent}
       onCookieChoice={handleCookieChoice}
     >
-      <Suspense fallback={<PageLoadingFallback />}>
-        {renderPage()}
-      </Suspense>
+      {renderPage()}
     </Layout>
   );
 }
