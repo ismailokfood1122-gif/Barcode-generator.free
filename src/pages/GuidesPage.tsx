@@ -1,6 +1,7 @@
 import { ArrowRight } from 'lucide-react';
 import { AdSlot } from '../components/AdSlot';
 import type { CookieConsentValue } from '../components/Layout';
+import { GUIDE_ARTICLES } from '../data/guides';
 
 interface GuidesPageProps {
   onNavigate: (path: string) => void;
@@ -99,6 +100,35 @@ export function GuidesPage({ onNavigate, cookieConsent }: GuidesPageProps) {
           ))}
         </nav>
       </header>
+
+      <section aria-label="All QR code guide articles" className="space-y-5">
+        <h2 className="text-2xl font-bold tracking-tight text-slate-900">
+          All guide articles
+        </h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {GUIDE_ARTICLES.map((guide) => (
+            <a
+              key={guide.slug}
+              href={`/guides/${guide.slug}`}
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate(`/guides/${guide.slug}`);
+              }}
+              className="group bg-white border border-slate-200 hover:border-blue-400 rounded-xl p-5 transition-colors"
+            >
+              <h3 className="text-base font-semibold text-slate-900 group-hover:text-blue-700">
+                {guide.h1}
+              </h3>
+              <p className="mt-2 text-sm text-slate-600 leading-relaxed">
+                {guide.summary}
+              </p>
+              <p className="mt-3 text-xs text-slate-500">
+                By QR Smart Hub Team · December 28, 2026
+              </p>
+            </a>
+          ))}
+        </div>
+      </section>
 
       {/* Guide 1: Static vs Dynamic */}
       <section id="static-vs-dynamic" className="space-y-5 scroll-mt-24">

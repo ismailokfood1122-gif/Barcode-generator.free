@@ -3,6 +3,28 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Google Consent Mode v2 defaults (must run before Google Tag Manager) -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: 'denied',
+        wait_for_update: 500
+      });
+      try {
+        if (window.localStorage.getItem('qr_smart_hub_cookie_consent') === 'accepted') {
+          gtag('consent', 'update', {
+            ad_storage: 'granted',
+            ad_user_data: 'granted',
+            ad_personalization: 'granted',
+            analytics_storage: 'granted'
+          });
+        }
+      } catch (e) {}
+    </script>
     <!-- Google Tag Manager -->
     <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
     new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -15,6 +37,8 @@
     <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#1D4ED8" />
     <link rel="canonical" href="https://barcode-generator-free.vercel.app/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
 
     <!-- OpenGraph / Social Sharing -->
     <meta property="og:type" content="website" />
@@ -22,11 +46,17 @@
     <meta property="og:url" content="https://barcode-generator-free.vercel.app/" />
     <meta property="og:title" content="QR Smart Hub – Free QR Code Generator &amp; Scanner" />
     <meta property="og:description" content="Create custom QR codes instantly with logos, colors, and PNG, JPG, or SVG exports. Scan QR codes securely from your camera or an uploaded image." />
+    <meta property="og:image" content="https://barcode-generator-free.vercel.app/og-image.svg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="QR Smart Hub – Free QR Code Generator and Scanner" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="QR Smart Hub – Free QR Code Generator &amp; Scanner" />
     <meta name="twitter:description" content="Free browser-based QR code generator and scanner for URLs, Wi-Fi, contacts, email, phone, WhatsApp, and maps." />
+    <meta name="twitter:image" content="https://barcode-generator-free.vercel.app/og-image.svg" />
+    <meta name="twitter:image:alt" content="QR Smart Hub – Free QR Code Generator and Scanner" />
 
     <!-- Google Search Console Verification -->
     <meta name="google-site-verification" content="BMAEJSuiKLLIHXCKY3zAnrwI3xYUayju0VQ8qOb2wpw" />
@@ -48,6 +78,13 @@
         "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "QR Smart Hub",
+        "url": "https://barcode-generator-free.vercel.app/",
+        "logo": "https://barcode-generator-free.vercel.app/favicon.svg",
+        "publisher": {
+          "@type": "Organization",
+          "name": "QR Smart Hub Team",
+          "url": "https://barcode-generator-free.vercel.app/"
+        },
         "applicationCategory": "UtilitiesApplication",
         "operatingSystem": "All",
         "description": "Free online QR code generator and scanner supporting URLs, plain text, phone numbers, emails, Wi-Fi networks, WhatsApp links, vCard contacts, and Google Maps links with PNG, JPG, and SVG downloads.",

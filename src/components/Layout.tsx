@@ -69,7 +69,11 @@ export function Layout({
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-slate-900 overflow-x-clip">
+    <div
+      className={`min-h-screen flex flex-col bg-white text-slate-900 overflow-x-clip ${
+        cookieConsent === null ? 'pb-32 sm:pb-24' : ''
+      }`}
+    >
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:bg-blue-700 focus:text-white focus:rounded-lg focus:text-sm focus:font-medium"
@@ -78,7 +82,7 @@ export function Layout({
       </a>
 
       {/* Header: strict 3-zone single-row contract */}
-      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-slate-200">
+      <header className="sticky top-0 z-[60] bg-white/95 backdrop-blur-sm border-b border-slate-200">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-8">
           {/* Zone 1: Brand wordmark */}
           <a
@@ -148,7 +152,7 @@ export function Layout({
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               aria-expanded={mobileMenuOpen}
               aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg text-slate-700 hover:bg-slate-100 transition-colors"
+              className="md:hidden inline-flex items-center justify-center w-11 h-11 min-h-[44px] min-w-[44px] rounded-lg text-slate-700 hover:bg-slate-100 transition-colors"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -332,7 +336,7 @@ export function Layout({
       </footer>
 
       {/* Compact Cookie Consent Banner (respects mobile viewport height budget) */}
-      {cookieConsent === null && (
+      {cookieConsent === null && !mobileMenuOpen && (
         <aside
           aria-label="Cookie preferences"
           className="fixed bottom-0 inset-x-0 z-50 bg-white border-t border-slate-200 shadow-lg"

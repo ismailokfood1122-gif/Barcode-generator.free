@@ -113,8 +113,22 @@ export function FaqPage({ onNavigate, cookieConsent }: FaqPageProps) {
     return matchesCat && matchesQuery;
   });
 
+  const faqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: FAQ_ITEMS.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: { '@type': 'Answer', text: item.answer },
+    })),
+  };
+
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 py-12 sm:py-16 space-y-10">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
       <header className="space-y-3">
         <h1 className="text-[clamp(2rem,3.6vw,2.75rem)] font-bold tracking-tight text-slate-900 leading-[1.15]">
           Frequently Asked Questions
@@ -187,6 +201,7 @@ export function FaqPage({ onNavigate, cookieConsent }: FaqPageProps) {
                 <button
                   type="button"
                   aria-expanded={isOpen}
+                  aria-controls={`faq-answer-${idx}`}
                   onClick={() => setOpenIndex(isOpen ? null : idx)}
                   className="w-full px-5 sm:px-6 py-4 text-left flex items-center justify-between gap-4 hover:bg-slate-50 transition-colors"
                 >
@@ -203,11 +218,17 @@ export function FaqPage({ onNavigate, cookieConsent }: FaqPageProps) {
                     aria-hidden="true"
                   />
                 </button>
-                {isOpen && (
-                  <div className="px-5 sm:px-6 pb-5 pt-0.5 text-sm text-slate-700 leading-relaxed">
-                    {item.answer}
-                  </div>
-                )}
+                <div
+                  id={`faq-answer-${idx}`}
+                  aria-hidden={!isOpen}
+                  className={
+                    isOpen
+                      ? 'px-5 sm:px-6 pb-5 pt-0.5 text-sm text-slate-700 leading-relaxed'
+                      : 'hidden'
+                  }
+                >
+                  {item.answer}
+                </div>
               </div>
             );
           })

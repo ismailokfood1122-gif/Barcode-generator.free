@@ -1,3 +1,5 @@
+import { GUIDE_ARTICLES } from '../data/guides';
+
 export const SITE_CONFIG = {
   brandName: 'QR Smart Hub',
   tagline: 'Free browser-based QR code generator and scanner.',
@@ -5,13 +7,14 @@ export const SITE_CONFIG = {
     (import.meta.env.VITE_SITE_URL as string | undefined)?.trim() ||
     'https://barcode-generator-free.vercel.app',
   contactEmail:
-    (import.meta.env.VITE_CONTACT_EMAIL as string | undefined)?.trim() || '',
+    (import.meta.env.VITE_CONTACT_EMAIL as string | undefined)?.trim() ||
+    'Tiktokfistvarljani@gmail.com',
   adsenseClient:
     (import.meta.env.VITE_GOOGLE_ADSENSE_CLIENT as string | undefined)?.trim() || '',
   gtmContainerId: 'GTM-P5XPQM3D',
   adsensePublisherId: 'ca-pub-3549005734468126',
   lastUpdated: 'December 24, 2026',
-  operatorName: 'QR Smart Hub',
+  operatorName: 'QR Smart Hub Team',
 };
 
 export interface PageMeta {
@@ -49,7 +52,7 @@ export const PAGE_META: Record<string, PageMeta> = {
     path: '/contact',
     title: 'Contact Us | QR Smart Hub',
     description:
-      'Send feedback, report a technical issue, or ask questions about QR Smart Hub using our validated contact form.',
+      'Contact the QR Smart Hub Team by email to share feedback, report a technical issue, or ask questions about QR Smart Hub.',
   },
   '/faq': {
     path: '/faq',
@@ -87,6 +90,16 @@ export const PAGE_META: Record<string, PageMeta> = {
     description:
       'Detailed explanation of essential local storage preferences, optional advertising and measurement cookies, and how to manage consent on QR Smart Hub.',
   },
+  ...Object.fromEntries(
+    GUIDE_ARTICLES.map((guide) => [
+      `/guides/${guide.slug}`,
+      {
+        path: `/guides/${guide.slug}`,
+        title: guide.title,
+        description: guide.description,
+      },
+    ])
+  ),
 };
 
 export const NOT_FOUND_META: PageMeta = {

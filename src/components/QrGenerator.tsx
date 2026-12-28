@@ -222,7 +222,7 @@ export function QrGenerator() {
           <div
             role="tablist"
             aria-label="QR Code Content Type"
-            className="flex items-center gap-1.5 overflow-x-auto pb-0.5"
+            className="grid grid-cols-2 min-[420px]:grid-cols-4 lg:flex lg:items-center gap-1.5 pb-0.5"
           >
             {QR_TYPES.map(({ id, label, icon: Icon }) => {
               const active = qrType === id;
@@ -236,7 +236,7 @@ export function QrGenerator() {
                     setQrType(id);
                     setDownloadNotice(null);
                   }}
-                  className={`inline-flex items-center gap-2 px-3.5 py-2 text-sm font-medium rounded-lg whitespace-nowrap shrink-0 transition-colors ${
+                  className={`inline-flex min-h-[44px] items-center justify-center lg:justify-start gap-2 px-3.5 py-2 text-sm font-medium rounded-lg whitespace-nowrap shrink-0 transition-colors ${
                     active
                       ? 'bg-blue-700 text-white'
                       : 'text-slate-700 hover:bg-slate-200/70 hover:text-slate-900'

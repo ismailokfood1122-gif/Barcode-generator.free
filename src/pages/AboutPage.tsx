@@ -87,6 +87,27 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
         </p>
       </section>
 
+      <section className="border-t border-slate-200 pt-8 space-y-4 text-slate-700 leading-relaxed">
+        <h2 className="text-xl font-bold text-slate-900">
+          Who runs {SITE_CONFIG.brandName}
+        </h2>
+        <p>
+          {SITE_CONFIG.brandName} is operated by the {SITE_CONFIG.operatorName}.
+          We build and maintain the generator, scanner, and guides on this
+          site, and we read every message sent to our contact email.
+        </p>
+        <p>
+          Contact us at{' '}
+          <a
+            href={`mailto:${SITE_CONFIG.contactEmail}`}
+            className="font-medium text-blue-700 underline underline-offset-2 break-all"
+          >
+            {SITE_CONFIG.contactEmail}
+          </a>
+          .
+        </p>
+      </section>
+
       <div className="bg-slate-50 border border-slate-200 rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <p className="text-sm text-slate-700">
           Have feedback, found a bug, or want to request a guide topic?

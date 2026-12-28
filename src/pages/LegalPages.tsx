@@ -22,7 +22,7 @@ export function PrivacyPolicyPage({ onNavigate }: LegalNavProps) {
     <article className="max-w-4xl mx-auto px-4 sm:px-6 py-12 sm:py-16 space-y-8 text-sm sm:text-base text-slate-700 leading-relaxed">
       <LegalHeader
         title="Privacy Policy"
-        summary={`How ${SITE_CONFIG.brandName} handles data when you generate QR codes, scan images or camera feeds, manage cookies, or send a contact inquiry.`}
+        summary={`How ${SITE_CONFIG.brandName} handles data when you generate QR codes, scan images or camera feeds, manage cookies, or email us.`}
       />
 
       <section className="space-y-3">
@@ -43,16 +43,16 @@ export function PrivacyPolicyPage({ onNavigate }: LegalNavProps) {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-xl font-bold text-slate-900">3. Contact Form Information</h2>
+        <h2 className="text-xl font-bold text-slate-900">3. Contact Email Information</h2>
         <p>
-          When you submit the Contact Us form, we validate and process the name, email address, subject, and message you enter solely to respond to your inquiry. We do not sell contact submissions or share them with advertisers. If automated email delivery is unavailable on the hosting environment, the form clearly notifies you and does not store your submission.
+          When you email us at the contact address published on this site, we use the name, email address, subject, and message you send solely to respond to your inquiry. There is no contact form submission backend on this website; messages are sent from your own email app to our inbox. We do not sell contact inquiries or share them with advertisers.
         </p>
       </section>
 
       <section className="space-y-3">
         <h2 className="text-xl font-bold text-slate-900">4. Google Tag Manager &amp; Measurement</h2>
         <p>
-          {SITE_CONFIG.brandName} includes Google Tag Manager (<code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">{SITE_CONFIG.gtmContainerId}</code>) to manage site measurement and technical tag delivery. Tags loaded through Tag Manager (such as Google Analytics when configured) may collect standard non-sensitive usage metrics like page views, browser type, device category, and general referral sources to help improve performance and content quality.
+          {SITE_CONFIG.brandName} includes Google Tag Manager (<code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">{SITE_CONFIG.gtmContainerId}</code>) to manage site measurement and technical tag delivery. Google Consent Mode v2 defaults for advertising and analytics storage are set to denied before Tag Manager loads, and are only updated to granted if you choose Accept All in the cookie banner; choosing Essential Only keeps them denied. Tags loaded through Tag Manager (such as Google Analytics when configured) may collect standard non-sensitive usage metrics like page views, browser type, device category, and general referral sources to help improve performance and content quality.
         </p>
       </section>
 
@@ -111,7 +111,7 @@ export function PrivacyPolicyPage({ onNavigate }: LegalNavProps) {
           Depending on your region (including under GDPR, UK GDPR, or CCPA/CPRA), you may have rights to access, correct, or delete personal information you have sent directly to us, or to object to certain cookie uses. Because {SITE_CONFIG.brandName} does not require accounts or store QR content on our servers, we maintain no user profiles.
         </p>
         <p>
-          To reach us with privacy questions, use our{' '}
+          {SITE_CONFIG.brandName} is operated by the {SITE_CONFIG.operatorName}. To reach us with privacy questions, use our{' '}
           <a
             href="/contact"
             onClick={(e) => {
@@ -173,7 +173,7 @@ export function TermsPage({ onNavigate }: LegalNavProps) {
       <section className="space-y-3">
         <h2 className="text-xl font-bold text-slate-900">3. Intellectual Property</h2>
         <p>
-          The website design, written guides, tutorials, and original source code are the property of {SITE_CONFIG.brandName}. Static QR code image files you generate from your own URLs, text, or contact information belong to you to use freely for personal or commercial projects.
+          The website design, written guides, tutorials, and original source code are the property of the {SITE_CONFIG.operatorName}. Static QR code image files you generate from your own URLs, text, or contact information belong to you to use freely for personal or commercial projects.
         </p>
       </section>
 
@@ -194,7 +194,7 @@ export function TermsPage({ onNavigate }: LegalNavProps) {
       <section className="space-y-3">
         <h2 className="text-xl font-bold text-slate-900">6. Changes to These Terms</h2>
         <p>
-          We may update these terms as the website evolves or legal requirements change. Revised terms take effect when published with an updated &ldquo;Last updated&rdquo; date above. These terms are governed by the applicable laws of the jurisdiction in which the website operator resides, without regard to conflict-of-law principles.
+          We may update these terms as the website evolves or legal requirements change. Revised terms take effect when published with an updated &ldquo;Last updated&rdquo; date above. These terms are governed by the applicable laws of the jurisdiction in which the website operator, the QR Smart Hub Team, resides, without regard to conflict-of-law principles. Questions about these terms can be emailed to Tiktokfistvarljani@gmail.com.
         </p>
       </section>
     </article>
@@ -301,7 +301,7 @@ export function CookiePolicyPage({ cookieConsent, onCookieChoice }: CookiePolicy
       <section className="space-y-3">
         <h2 className="text-xl font-bold text-slate-900">2. Measurement &amp; Tag Management Cookies</h2>
         <p>
-          Google Tag Manager (<code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">{SITE_CONFIG.gtmContainerId}</code>) is installed on this site to manage technical and analytics tags. When analytics tags are active, they may use first-party cookies to distinguish unique visits and understand which guides and tools are most helpful.
+          Google Tag Manager (<code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">{SITE_CONFIG.gtmContainerId}</code>) is installed on this site to manage technical and analytics tags. Consent Mode v2 defaults keep analytics storage denied until you accept optional cookies. When analytics tags are active after consent, they may use first-party cookies to distinguish unique visits and understand which guides and tools are most helpful.
         </p>
       </section>
 

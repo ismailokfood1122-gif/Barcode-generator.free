@@ -23,8 +23,11 @@ export function HomePage({ onNavigate, cookieConsent }: HomePageProps) {
       <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-10 sm:pt-14 pb-8">
         <div className="max-w-3xl">
           <h1 className="text-[clamp(2rem,4vw,3.15rem)] font-bold tracking-tight text-slate-900 leading-[1.12]">
-            Create and scan QR codes right in your browser
+            Free QR Code Generator &amp; Scanner
           </h1>
+          <p className="mt-3 text-xl sm:text-2xl font-semibold tracking-tight text-slate-800">
+            Create and scan QR codes right in your browser
+          </p>
           <p className="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
             Generate static QR codes for websites, Wi-Fi networks, contacts, WhatsApp, email, phone numbers, and Google Maps. Customize colors, add your logo, and download high-resolution PNG, JPG, or SVG files with no sign-up required.
           </p>
@@ -202,17 +205,17 @@ export function HomePage({ onNavigate, cookieConsent }: HomePageProps) {
             {
               title: 'Static vs. Dynamic QR Codes',
               summary: 'Compare permanence, privacy, editing flexibility, and why static codes stay dependable long after printing.',
-              href: '/guides',
+              href: '/guides/static-vs-dynamic-qr-codes',
             },
             {
-              title: 'Print-Ready Design Checklist',
+              title: 'QR Code Print Size Guide',
               summary: 'Learn when to export SVG vs. PNG, how to avoid glossy glare, and how the 10:1 scanning distance ratio works.',
-              href: '/guides',
+              href: '/guides/qr-code-print-size-guide',
             },
             {
-              title: 'Common Use-Case Walkthroughs',
-              summary: 'Step-by-step setups for guest Wi-Fi cards, vCard business cards, WhatsApp support, menus, and map pins.',
-              href: '/guides',
+              title: 'How to Create a Wi-Fi QR Code',
+              summary: 'Step-by-step setup for guest Wi-Fi cards so visitors join your network with one scan, no password typing.',
+              href: '/guides/how-to-create-wifi-qr-code',
             },
           ].map((guide) => (
             <a
