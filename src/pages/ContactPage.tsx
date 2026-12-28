@@ -1,11 +1,24 @@
-import { Mail } from 'lucide-react';
+import { useState } from 'react';
+import { Mail, Copy, Check, ShieldCheck, MessageSquare } from 'lucide-react';
 import { SITE_CONFIG } from '../config/siteConfig';
 
 export function ContactPage() {
-  const email = SITE_CONFIG.contactEmail;
-  const mailtoHref = `mailto:${email}?subject=${encodeURIComponent(
-    'QR Smart Hub Inquiry'
+  const [copiedEmail, setCopiedEmail] = useState(false);
+
+  const contactEmail = SITE_CONFIG.contactEmail || 'Tiktokfistvarljani@gmail.com';
+  const mailtoHref = `mailto:${contactEmail}?subject=${encodeURIComponent(
+    `${SITE_CONFIG.brandName} Support Inquiry`
   )}`;
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(contactEmail);
+      setCopiedEmail(true);
+      setTimeout(() => setCopiedEmail(false), 2000);
+    } catch {
+      // Clipboard unavailable
+    }
+  };
 
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 py-12 sm:py-16 space-y-10">
@@ -14,49 +27,87 @@ export function ContactPage() {
           Contact Us
         </h1>
         <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
-          QR Smart Hub is operated by the {SITE_CONFIG.operatorName}. Email us
-          to share feedback, report a technical issue, request a new QR guide,
-          or ask a question about privacy and site policies.
+          Have a question, technical bug report, guide suggestion, or privacy inquiry? Reach the {SITE_CONFIG.operatorName} directly by email.
         </p>
       </header>
 
-      <section className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-5">
-        <h2 className="text-xl font-bold text-slate-900">Email us</h2>
-        <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
-          Our contact method is email. Write to us at{' '}
+      {/* Direct Contact Details Card (no web form) */}
+      <section
+        aria-labelledby="direct-contact-heading"
+        className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-6"
+      >
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pb-6 border-b border-slate-200">
+          <div>
+            <p className="text-xs font-medium text-slate-500">Website Operator</p>
+            <h2 id="direct-contact-heading" className="mt-1 text-lg font-bold text-slate-900">
+              {SITE_CONFIG.operatorName}
+            </h2>
+          </div>
+
+          <div>
+            <p className="text-xs font-medium text-slate-500">Direct Support Email</p>
+            <a
+              href={mailtoHref}
+              className="mt-1 inline-block text-base sm:text-lg font-semibold text-blue-700 hover:text-blue-900 underline underline-offset-4 break-all"
+            >
+              {contactEmail}
+            </a>
+          </div>
+        </div>
+
+        <div className="flex flex-col sm:flex-row sm:items-center gap-3">
           <a
-            href={`mailto:${email}`}
-            className="font-medium text-blue-700 underline underline-offset-2 break-all"
+            href={mailtoHref}
+            className="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-2.5 text-sm font-medium text-white bg-blue-700 hover:bg-blue-800 rounded-lg transition-colors whitespace-nowrap"
           >
-            {email}
-          </a>{' '}
-          and we will reply to the address you write from. We do not publish
-          your details or share inquiries with advertisers.
-        </p>
-        <a
-          href={mailtoHref}
-          className="inline-flex min-h-[44px] items-center gap-2 px-5 py-2.5 text-sm font-medium text-white bg-blue-700 hover:bg-blue-800 rounded-lg transition-colors"
-        >
-          <Mail className="w-4 h-4" aria-hidden="true" />
-          Send us an email
-        </a>
+            <Mail className="w-4 h-4 shrink-0" aria-hidden="true" />
+            <span>Email {SITE_CONFIG.operatorName}</span>
+          </a>
+
+          <button
+            type="button"
+            onClick={handleCopyEmail}
+            className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 text-sm font-medium text-slate-800 bg-white border border-slate-300 hover:border-blue-600 hover:text-blue-700 rounded-lg transition-colors whitespace-nowrap"
+          >
+            {copiedEmail ? (
+              <>
+                <Check className="w-4 h-4 text-emerald-700 shrink-0" aria-hidden="true" />
+                <span>Email Copied</span>
+              </>
+            ) : (
+              <>
+                <Copy className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span>Copy Email Address</span>
+              </>
+            )}
+          </button>
+        </div>
       </section>
 
-      <section className="space-y-4 text-slate-700 leading-relaxed">
-        <h2 className="text-xl font-bold text-slate-900">
-          Helpful details to include
-        </h2>
-        <ul className="list-disc pl-5 space-y-2 text-sm sm:text-base text-slate-600">
-          <li>Your device and browser (for example, iPhone Safari or Android Chrome)</li>
-          <li>Which QR type or scanner mode you used</li>
-          <li>Any error message or scanning issue you observed</li>
-          <li>The page URL where the issue happened</li>
-        </ul>
-        <p className="text-sm text-slate-500 leading-relaxed">
-          Please do not include sensitive passwords, Wi-Fi keys, or private
-          payment details in contact messages.
-        </p>
-      </section>
+      {/* Helpful Email Guidance */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <section className="bg-slate-50 border border-slate-200 rounded-2xl p-6 space-y-3">
+          <div className="flex items-center gap-2 text-slate-900">
+            <MessageSquare className="w-4 h-4 text-blue-700 shrink-0" aria-hidden="true" />
+            <h2 className="text-base font-semibold">What to include for faster help</h2>
+          </div>
+          <ul className="list-disc pl-5 space-y-1.5 text-sm text-slate-600 leading-relaxed">
+            <li>Your device and browser (for example, Android Chrome or iPhone Safari)</li>
+            <li>Which QR generator tab or scanner mode you were using</li>
+            <li>Steps to reproduce any issue or broken behavior you noticed</li>
+          </ul>
+        </section>
+
+        <section className="bg-slate-50 border border-slate-200 rounded-2xl p-6 space-y-3">
+          <div className="flex items-center gap-2 text-slate-900">
+            <ShieldCheck className="w-4 h-4 text-blue-700 shrink-0" aria-hidden="true" />
+            <h2 className="text-base font-semibold">Privacy &amp; security note</h2>
+          </div>
+          <p className="text-sm text-slate-600 leading-relaxed">
+            To protect your privacy, {SITE_CONFIG.brandName} does not use an on-site contact form or store messages on a web database. Please avoid sending sensitive Wi-Fi passwords, private keys, or financial details by email.
+          </p>
+        </section>
+      </div>
     </div>
   );
 }

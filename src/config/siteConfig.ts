@@ -13,7 +13,7 @@ export const SITE_CONFIG = {
     (import.meta.env.VITE_GOOGLE_ADSENSE_CLIENT as string | undefined)?.trim() || '',
   gtmContainerId: 'GTM-P5XPQM3D',
   adsensePublisherId: 'ca-pub-3549005734468126',
-  lastUpdated: 'December 24, 2026',
+  lastUpdated: 'December 27, 2026',
   operatorName: 'QR Smart Hub Team',
 };
 
@@ -52,7 +52,7 @@ export const PAGE_META: Record<string, PageMeta> = {
     path: '/contact',
     title: 'Contact Us | QR Smart Hub',
     description:
-      'Contact the QR Smart Hub Team by email to share feedback, report a technical issue, or ask questions about QR Smart Hub.',
+      'Contact the QR Smart Hub Team directly by email at Tiktokfistvarljani@gmail.com for support, feedback, bug reports, or privacy inquiries.',
   },
   '/faq': {
     path: '/faq',
@@ -70,7 +70,7 @@ export const PAGE_META: Record<string, PageMeta> = {
     path: '/privacy-policy',
     title: 'Privacy Policy | QR Smart Hub',
     description:
-      'Accurate privacy policy explaining local in-browser QR processing, camera usage, contact form handling, Google Tag Manager, cookies, and Google AdSense disclosures.',
+      'Accurate privacy policy explaining local in-browser QR processing, camera usage, direct email support, Google Tag Manager, cookies, and Google AdSense disclosures.',
   },
   '/terms': {
     path: '/terms',
