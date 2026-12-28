@@ -22,7 +22,7 @@ export function PrivacyPolicyPage({ onNavigate }: LegalNavProps) {
     <article className="max-w-4xl mx-auto px-4 sm:px-6 py-12 sm:py-16 space-y-8 text-sm sm:text-base text-slate-700 leading-relaxed">
       <LegalHeader
         title="Privacy Policy"
-        summary={`How ${SITE_CONFIG.brandName} handles data when you generate QR codes, scan images or camera feeds, manage cookies, or send a contact inquiry.`}
+        summary={`How ${SITE_CONFIG.brandName} handles data when you generate QR codes, scan images or camera feeds, manage cookies, or contact our team by email.`}
       />
 
       <section className="space-y-3">
@@ -43,9 +43,13 @@ export function PrivacyPolicyPage({ onNavigate }: LegalNavProps) {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-xl font-bold text-slate-900">3. Contact Form Information</h2>
+        <h2 className="text-xl font-bold text-slate-900">3. Direct Email Support</h2>
         <p>
-          When you submit the Contact Us form, we validate and process the name, email address, subject, and message you enter solely to respond to your inquiry. We do not sell contact submissions or share them with advertisers. If automated email delivery is unavailable on the hosting environment, the form clearly notifies you and does not store your submission.
+          {SITE_CONFIG.brandName} does not collect messages through an on-site contact form. If you email the {SITE_CONFIG.operatorName} directly at{' '}
+          <a href={`mailto:${SITE_CONFIG.contactEmail}`} className="text-blue-700 underline underline-offset-2 break-all">
+            {SITE_CONFIG.contactEmail}
+          </a>
+          , we use your email address and message solely to reply to your inquiry and never sell or share it with advertisers.
         </p>
       </section>
 
@@ -111,7 +115,7 @@ export function PrivacyPolicyPage({ onNavigate }: LegalNavProps) {
           Depending on your region (including under GDPR, UK GDPR, or CCPA/CPRA), you may have rights to access, correct, or delete personal information you have sent directly to us, or to object to certain cookie uses. Because {SITE_CONFIG.brandName} does not require accounts or store QR content on our servers, we maintain no user profiles.
         </p>
         <p>
-          To reach us with privacy questions, use our{' '}
+          Operator: {SITE_CONFIG.operatorName}. To reach us with privacy questions, visit our{' '}
           <a
             href="/contact"
             onClick={(e) => {
@@ -125,7 +129,7 @@ export function PrivacyPolicyPage({ onNavigate }: LegalNavProps) {
           {SITE_CONFIG.contactEmail ? (
             <>
               {' '}or email{' '}
-              <a href={`mailto:${SITE_CONFIG.contactEmail}`} className="text-blue-700 underline underline-offset-2">
+              <a href={`mailto:${SITE_CONFIG.contactEmail}`} className="text-blue-700 underline underline-offset-2 break-all">
                 {SITE_CONFIG.contactEmail}
               </a>
             </>

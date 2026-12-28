@@ -88,9 +88,21 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
       </section>
 
       <div className="bg-slate-50 border border-slate-200 rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-        <p className="text-sm text-slate-700">
-          Have feedback, found a bug, or want to request a guide topic?
-        </p>
+        <div className="space-y-1">
+          <p className="text-sm font-medium text-slate-900">
+            Operated by {SITE_CONFIG.operatorName}
+          </p>
+          <p className="text-sm text-slate-600">
+            Questions or bug reports? Email{' '}
+            <a
+              href={`mailto:${SITE_CONFIG.contactEmail}`}
+              className="text-blue-700 hover:underline break-all"
+            >
+              {SITE_CONFIG.contactEmail}
+            </a>{' '}
+            or visit our Contact page.
+          </p>
+        </div>
         <a
           href="/contact"
           onClick={(e) => {
