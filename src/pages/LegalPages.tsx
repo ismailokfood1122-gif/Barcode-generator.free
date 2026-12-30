@@ -1,5 +1,9 @@
 import { SITE_CONFIG } from '../config/siteConfig';
-import type { CookieConsentValue } from '../components/Layout';
+import {
+  createCookiePreferences,
+  type CookieConsentValue,
+  type CookiePreferences,
+} from '../utils/consentManager';
 
 interface LegalNavProps {
   onNavigate: (path: string) => void;
@@ -104,13 +108,13 @@ export function PrivacyPolicyPage({ onNavigate }: LegalNavProps) {
             <strong>Camera &amp; Uploaded Scan Images (Processed Locally):</strong> When you scan using your camera, the browser requests video-only permission (no audio). Video frames and uploaded images are decoded on your device using client-side JavaScript (<code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">jsQR</code>). No photos, video recordings, or decoded results are transmitted to our servers.
           </li>
           <li>
-            <strong>Saved Cookie Preference:</strong> Your banner choice (<code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">accepted</code> or <code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">essential</code>) is stored locally in your browser under the <code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">localStorage</code> key <code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded break-all">qr_smart_hub_cookie_consent</code>.
+            <strong>Saved Cookie Preference:</strong> Your granular consent selection (<code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">essential</code>, <code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">analytics</code>, and <code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">advertising</code>) is stored locally in your browser under the <code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">localStorage</code> key <code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded break-all">qr_smart_hub_cookie_consent</code>.
           </li>
           <li>
             <strong>Emails You Send Us:</strong> If you email us directly, we receive your email address, message text, and any attachments or details you choose to include.
           </li>
           <li>
-            <strong>Technical Hosting &amp; Third-Party Request Data:</strong> When your browser loads pages or embedded third-party scripts (listed in Section 5), our hosting provider and those third-party services may automatically receive standard HTTP request information such as your IP address, browser user agent, requested URL, referring page, and timestamp.
+            <strong>Technical Hosting &amp; Third-Party Request Data:</strong> When your browser loads pages or embedded third-party services (such as Google Fonts, or Google Tag Manager / Google AdSense after you opt in), our hosting provider and those services may automatically receive standard HTTP request information such as your IP address, browser user agent, requested URL, referring page, and timestamp.
           </li>
         </ul>
       </section>
@@ -123,13 +127,13 @@ export function PrivacyPolicyPage({ onNavigate }: LegalNavProps) {
             <strong>Providing the Tools:</strong> Local browser processing renders QR codes, decodes camera frames or uploaded images, and lets you copy or download results as PNG, JPG, or SVG files.
           </li>
           <li>
-            <strong>Remembering Your Preference:</strong> The local <code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded break-all">qr_smart_hub_cookie_consent</code> value prevents the cookie banner from reappearing on every visit and controls whether manual ad unit components on this site are permitted to initialize.
+            <strong>Remembering Your Preference:</strong> The local <code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded break-all">qr_smart_hub_cookie_consent</code> value prevents the cookie banner from reappearing on every visit and controls whether Google Tag Manager and Google AdSense scripts are loaded.
           </li>
           <li>
             <strong>Responding to Support Inquiries:</strong> Direct emails sent to our support or privacy address are used solely to respond to your question, bug report, or request.
           </li>
           <li>
-            <strong>Site Delivery, Measurement &amp; Advertising:</strong> Standard technical request data may be used by our hosting provider to deliver pages and protect availability. Embedded third-party services (Google AdSense, Google Tag Manager, and Google Fonts) operate according to their own policies described below.
+            <strong>Site Delivery, Measurement &amp; Advertising:</strong> Standard technical request data may be used by our hosting provider to deliver pages and protect availability. Optional measurement and advertising scripts only load after you grant consent for their respective categories.
           </li>
         </ul>
         <p>
@@ -140,13 +144,13 @@ export function PrivacyPolicyPage({ onNavigate }: LegalNavProps) {
       <section id="cookies" className="scroll-mt-24 space-y-3">
         <h2 className="text-xl font-bold text-slate-900">3. Cookies</h2>
         <p>
-          Our own application code does not set first-party tracking cookies. It uses one browser <code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">localStorage</code> entry (<code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded break-all">qr_smart_hub_cookie_consent</code>) to store your cookie banner selection. QR payloads, Wi-Fi passwords, vCards, and uploaded logos are never saved in cookies or persistent browser storage.
+          Our own application code does not set first-party tracking cookies. It uses one browser <code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">localStorage</code> entry (<code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded break-all">qr_smart_hub_cookie_consent</code>) to store your cookie choices. QR payloads, Wi-Fi passwords, vCards, and uploaded logos are never saved in cookies or persistent browser storage.
         </p>
         <p>
-          However, third-party scripts loaded in the site&apos;s HTML header—specifically Google Tag Manager (<code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">{SITE_CONFIG.gtmContainerId}</code>) and Google AdSense (<code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">{SITE_CONFIG.adsensePublisherId}</code>)—load when the page opens and may set or read cookies or similar identifiers in your browser. Please note that selecting &ldquo;Essential Only&rdquo; in our banner keeps the website&apos;s own manual ad unit components inactive, but it does not automatically block the third-party header scripts already included in the HTML document.
+          Before you make a choice, Google Consent Mode v2 initializes all optional consent signals (<code className="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">analytics_storage</code>, <code className="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">ad_storage</code>, <code className="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">ad_user_data</code>, and <code className="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">ad_personalization</code>) to <code className="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">denied</code>. Neither Google Tag Manager (<code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">{SITE_CONFIG.gtmContainerId}</code>) nor Google AdSense (<code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">{SITE_CONFIG.adsensePublisherId}</code>) is loaded unless you enable its category in the cookie banner or preferences dialog.
         </p>
         <p>
-          You can review your current selection or block/clear cookies in your browser settings at any time. See our{' '}
+          You can change or withdraw your selection at any time using &ldquo;Manage cookie preferences&rdquo; in the footer or via our{' '}
           <a
             href="/cookie-policy"
             onClick={(e) => {
@@ -156,18 +160,18 @@ export function PrivacyPolicyPage({ onNavigate }: LegalNavProps) {
             className="text-blue-700 underline underline-offset-2"
           >
             Cookie Policy
-          </a>{' '}
-          for additional details and preference controls.
+          </a>
+          . If you withdraw consent after optional scripts were loaded in the current session, reload the page to stop them from running.
         </p>
       </section>
 
       <section id="google-adsense-and-advertising" className="scroll-mt-24 space-y-3">
         <h2 className="text-xl font-bold text-slate-900">4. Google AdSense and Advertising</h2>
         <p>
-          This website includes the Google AdSense script (<code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded break-all">{SITE_CONFIG.adsensePublisherId}</code>) and publishes an <code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">ads.txt</code> file authorizing that publisher account. Manual ad slot components in our application code are configured to render only when both an ad slot ID is provided and the visitor has accepted optional cookies in the banner; however, Google&apos;s main AdSense script is loaded in the page head on all routes.
+          This website includes a static <code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">google-adsense-account</code> ownership verification meta tag and publishes an <code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">ads.txt</code> file for publisher <code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded break-all">{SITE_CONFIG.adsensePublisherId}</code>. The Google AdSense script (<code className="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">adsbygoogle.js</code>) and manual ad slot components only load after you grant Advertising consent.
         </p>
         <p>
-          Third-party vendors, including Google, use cookies to serve ads based on a user&apos;s prior visits to this website or other websites. Google&apos;s use of advertising cookies enables it and its partners to serve ads to users based on their visit to this site and/or other sites on the Internet.
+          When Advertising consent is granted, third-party vendors, including Google, use cookies to serve ads based on a user&apos;s prior visits to this website or other websites. Google&apos;s use of advertising cookies enables it and its partners to serve ads to users based on their visit to this site and/or other sites on the Internet.
         </p>
         <p>
           You can opt out of personalized advertising by visiting{' '}
@@ -218,13 +222,13 @@ export function PrivacyPolicyPage({ onNavigate }: LegalNavProps) {
               <tr>
                 <td className="py-3 px-4 font-medium text-slate-900 align-top">Google AdSense</td>
                 <td className="py-3 px-4 text-slate-700">
-                  Loaded in the HTML head (<code className="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">{SITE_CONFIG.adsensePublisherId}</code>) for advertising integration and verification.
+                  Verified via a static <code className="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">google-adsense-account</code> meta tag and <code className="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">ads.txt</code> (<code className="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">{SITE_CONFIG.adsensePublisherId}</code>). The AdSense script is loaded only after Advertising consent is granted.
                 </td>
               </tr>
               <tr>
                 <td className="py-3 px-4 font-medium text-slate-900 align-top">Google Tag Manager</td>
                 <td className="py-3 px-4 text-slate-700">
-                  Loaded in the HTML head and <code className="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">&lt;noscript&gt;</code> fallback (<code className="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">{SITE_CONFIG.gtmContainerId}</code>). Any analytics or other tags configured inside the external Tag Manager container are not defined inside this codebase, so their specific settings cannot be listed here.
+                  Container <code className="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">{SITE_CONFIG.gtmContainerId}</code> is loaded only after Analytics &amp; Measurement consent is granted. Any tags configured inside the external Tag Manager container are managed outside this codebase, so their specific settings cannot be listed here.
                 </td>
               </tr>
               <tr>
@@ -455,51 +459,76 @@ export function DisclaimerPage() {
 
 interface CookiePolicyPageProps {
   cookieConsent: CookieConsentValue;
-  onCookieChoice: (value: Exclude<CookieConsentValue, null>) => void;
+  onSavePreferences: (prefs: CookiePreferences) => void;
+  onOpenPreferences: () => void;
 }
 
-export function CookiePolicyPage({ cookieConsent, onCookieChoice }: CookiePolicyPageProps) {
+export function CookiePolicyPage({
+  cookieConsent,
+  onSavePreferences,
+  onOpenPreferences,
+}: CookiePolicyPageProps) {
+  const analyticsActive = Boolean(cookieConsent?.analytics);
+  const advertisingActive = Boolean(cookieConsent?.advertising);
+
   return (
-    <article className="max-w-4xl mx-auto px-4 sm:px-6 py-12 sm:py-16 space-y-8 text-sm sm:text-base text-slate-700 leading-relaxed">
+    <article className="max-w-4xl mx-auto px-4 sm:px-6 py-10 sm:py-16 space-y-8 text-sm sm:text-base text-slate-700 leading-relaxed overflow-x-clip">
       <LegalHeader
         title="Cookie Policy"
-        summary={`Explanation of browser storage, measurement technologies, and advertising cookies on ${SITE_CONFIG.brandName}, with controls to manage your choice.`}
+        summary={`Plain-language explanation of browser storage, optional analytics, and advertising cookies on ${SITE_CONFIG.brandName}, with controls to manage or withdraw your choice.`}
       />
 
-      {/* Interactive Preference Switch */}
-      <section className="bg-slate-50 border border-slate-200 rounded-2xl p-6 space-y-4">
+      {/* Interactive Granular Preference Summary */}
+      <section className="bg-slate-50 border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-5">
         <div>
-          <h2 className="text-lg font-semibold text-slate-900">Your current preference</h2>
+          <h2 className="text-lg font-semibold text-slate-900">Your current cookie preferences</h2>
           <p className="text-sm text-slate-600 mt-1">
-            {cookieConsent === 'accepted'
-              ? 'All cookies accepted (essential storage plus optional measurement and advertising cookies).'
-              : cookieConsent === 'essential'
-              ? 'Essential storage only (manual ad unit components on this site remain inactive).'
-              : 'No preference saved yet. Choose an option below.'}
+            {cookieConsent === null
+              ? 'No preference saved yet. Optional analytics and advertising scripts remain blocked until you choose below.'
+              : `Last saved: ${cookieConsent.updatedAt ? new Date(cookieConsent.updatedAt).toLocaleDateString() : 'Default essential only'}`}
           </p>
         </div>
-        <div className="flex flex-wrap gap-3">
+
+        <dl className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
+          <div className="bg-white border border-slate-200 rounded-xl p-3.5">
+            <dt className="text-xs font-medium text-slate-500">Essential Storage</dt>
+            <dd className="mt-1 font-semibold text-emerald-800">Always Active</dd>
+          </div>
+          <div className="bg-white border border-slate-200 rounded-xl p-3.5">
+            <dt className="text-xs font-medium text-slate-500">Analytics (GTM)</dt>
+            <dd className={`mt-1 font-semibold ${analyticsActive ? 'text-blue-800' : 'text-slate-700'}`}>
+              {analyticsActive ? 'Allowed' : 'Blocked'}
+            </dd>
+          </div>
+          <div className="bg-white border border-slate-200 rounded-xl p-3.5">
+            <dt className="text-xs font-medium text-slate-500">Advertising (AdSense)</dt>
+            <dd className={`mt-1 font-semibold ${advertisingActive ? 'text-blue-800' : 'text-slate-700'}`}>
+              {advertisingActive ? 'Allowed' : 'Blocked'}
+            </dd>
+          </div>
+        </dl>
+
+        <div className="flex flex-col sm:flex-row sm:flex-wrap gap-2.5">
           <button
             type="button"
-            onClick={() => onCookieChoice('essential')}
-            className={`px-4 py-2 text-sm font-medium rounded-lg border transition-colors ${
-              cookieConsent === 'essential'
-                ? 'bg-slate-900 text-white border-slate-900'
-                : 'bg-white text-slate-800 border-slate-300 hover:border-slate-500'
-            }`}
+            onClick={() => onSavePreferences(createCookiePreferences(false, false))}
+            className="min-h-[44px] px-4 py-2 text-sm font-medium text-slate-800 bg-white border border-slate-300 hover:bg-slate-100 rounded-lg transition-colors"
           >
-            Use Essential Only
+            Reject Non-Essential
           </button>
           <button
             type="button"
-            onClick={() => onCookieChoice('accepted')}
-            className={`px-4 py-2 text-sm font-medium rounded-lg transition-colors ${
-              cookieConsent === 'accepted'
-                ? 'bg-blue-700 text-white'
-                : 'bg-white text-blue-700 border border-blue-300 hover:bg-blue-50'
-            }`}
+            onClick={onOpenPreferences}
+            className="min-h-[44px] px-4 py-2 text-sm font-medium text-blue-800 bg-blue-50 border border-blue-200 hover:bg-blue-100 rounded-lg transition-colors"
           >
-            Accept All Cookies
+            Customize Preferences
+          </button>
+          <button
+            type="button"
+            onClick={() => onSavePreferences(createCookiePreferences(true, true))}
+            className="min-h-[44px] px-4 py-2 text-sm font-medium text-white bg-blue-700 hover:bg-blue-800 rounded-lg transition-colors"
+          >
+            Accept All
           </button>
         </div>
       </section>
@@ -507,21 +536,24 @@ export function CookiePolicyPage({ cookieConsent, onCookieChoice }: CookiePolicy
       <section className="space-y-3">
         <h2 className="text-xl font-bold text-slate-900">1. Essential Browser Storage</h2>
         <p>
-          We use one browser <code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">localStorage</code> entry (<code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">qr_smart_hub_cookie_consent</code>) strictly to remember your cookie banner selection so it does not reappear on every visit. QR payloads, Wi-Fi passwords, vCards, and logo images are never saved in cookies or persistent storage.
+          Essential storage remembers your cookie preference so the consent banner does not reappear on every page load. It uses one browser <code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">localStorage</code> entry (<code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded break-all">qr_smart_hub_cookie_consent</code>). QR payloads, Wi-Fi passwords, vCards, and logo images are never saved in cookies or persistent storage.
         </p>
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-xl font-bold text-slate-900">2. Measurement &amp; Tag Management Cookies</h2>
+        <h2 className="text-xl font-bold text-slate-900">2. Optional Analytics &amp; Measurement</h2>
         <p>
-          Google Tag Manager (<code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">{SITE_CONFIG.gtmContainerId}</code>) is installed on this site to manage technical and analytics tags. When analytics tags are active, they may use first-party cookies to distinguish unique visits and understand which guides and tools are most helpful.
+          If you allow Analytics &amp; Measurement, the site updates Google Consent Mode v2 (<code className="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">analytics_storage: &apos;granted&apos;</code>) and loads Google Tag Manager (<code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">{SITE_CONFIG.gtmContainerId}</code>). Before consent is given, Google Tag Manager is not loaded and <code className="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">analytics_storage</code> defaults to <code className="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">denied</code>.
         </p>
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-xl font-bold text-slate-900">3. Advertising Cookies (Google AdSense)</h2>
+        <h2 className="text-xl font-bold text-slate-900">3. Optional Advertising (Google AdSense)</h2>
         <p>
-          When ads are served by Google AdSense (<code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">{SITE_CONFIG.adsensePublisherId}</code>), Google and its partners may use cookies or similar identifiers to deliver, personalize, and measure advertisements and help prevent invalid click activity. You can manage Google&apos;s personalized ad settings anytime at{' '}
+          If you allow Advertising, the site updates Google Consent Mode v2 (<code className="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">ad_storage</code>, <code className="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">ad_user_data</code>, and <code className="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">ad_personalization</code> set to <code className="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">granted</code>) and loads Google AdSense (<code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded break-all">{SITE_CONFIG.adsensePublisherId}</code>). Before consent is given, the AdSense script and ad slots are not loaded; only a static ownership verification meta tag and <code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">ads.txt</code> are present.
+        </p>
+        <p>
+          You can manage Google&apos;s personalized ad settings anytime at{' '}
           <a
             href="https://adssettings.google.com"
             target="_blank"
@@ -535,9 +567,16 @@ export function CookiePolicyPage({ cookieConsent, onCookieChoice }: CookiePolicy
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-xl font-bold text-slate-900">4. Browser-Level Cookie Controls</h2>
+        <h2 className="text-xl font-bold text-slate-900">4. Google Funding Choices &amp; Regional Notice</h2>
         <p>
-          You can inspect, block, or clear cookies at any time through your web browser&apos;s privacy settings. Clearing local storage will simply reset your saved consent banner choice on your next visit.
+          If you are serving Google AdSense ads to visitors in the EEA, UK, or Switzerland, Google requires a Google-certified Consent Management Platform (such as Google Funding Choices, configured inside your AdSense Privacy &amp; messaging dashboard). This website&apos;s built-in consent banner is designed to block optional scripts prior to consent and send Consent Mode v2 updates, and it will automatically defer to Google Funding Choices revocation controls when that script is enabled via your AdSense account—but it does not by itself substitute for a Google-certified CMP or constitute verified legal compliance with GDPR or any other law.
+        </p>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-bold text-slate-900">5. Withdrawing Consent &amp; Browser Controls</h2>
+        <p>
+          When you disable a previously allowed category, the site updates Consent Mode v2 back to <code className="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">denied</code> and attempts to remove known Google cookies accessible on this domain. Please reload the page after withdrawing consent to stop any third-party scripts that were already loaded in the current tab. You can also inspect, block, or clear cookies anytime through your browser&apos;s privacy settings.
         </p>
       </section>
     </article>

@@ -3,13 +3,22 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- Google Tag Manager -->
-    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-    })(window,document,'script','dataLayer','GTM-P5XPQM3D');</script>
-    <!-- End Google Tag Manager -->
+    <!-- Google Consent Mode v2 defaults (no cookies or tracking scripts loaded before consent) -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        window.dataLayer.push(arguments);
+      }
+      window.gtag = gtag;
+      gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: 'denied',
+        wait_for_update: 500,
+      });
+    </script>
+    <!-- End Google Consent Mode v2 defaults -->
     <title>QR Smart Hub – Free QR Code Generator &amp; Scanner</title>
     <meta
       name="description"
@@ -38,8 +47,8 @@
     <!-- Google Search Console Verification -->
     <meta name="google-site-verification" content="BMAEJSuiKLLIHXCKY3zAnrwI3xYUayju0VQ8qOb2wpw" />
 
-    <!-- Google AdSense Verification -->
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3549005734468126"     crossorigin="anonymous"></script>
+    <!-- Google AdSense Ownership Verification (no cookies/scripts loaded before consent) -->
+    <meta name="google-adsense-account" content="ca-pub-3549005734468126" />
 
     <!-- Typography: Plus Jakarta Sans + Public Sans + JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -68,10 +77,6 @@
     </script>
   </head>
   <body class="bg-white text-slate-900 antialiased selection:bg-blue-100 selection:text-blue-900">
-    <!-- Google Tag Manager (noscript) -->
-    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-P5XPQM3D"
-    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-    <!-- End Google Tag Manager (noscript) -->
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

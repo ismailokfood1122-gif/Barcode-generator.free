@@ -15,6 +15,7 @@ import {
   CookiePolicyPage,
 } from './pages/LegalPages';
 import { PAGE_META, getCanonicalOrigin } from './config/siteConfig';
+import { ESSENTIAL_ONLY_PREFERENCES } from './utils/consentManager';
 
 export const PRERENDER_ROUTES = [
   '/',
@@ -37,15 +38,15 @@ const noop = () => {};
 function renderPage(routePath: string): React.ReactElement {
   switch (routePath) {
     case '/scanner':
-      return <ScannerPage onNavigate={noop} cookieConsent="essential" />;
+      return <ScannerPage onNavigate={noop} cookieConsent={ESSENTIAL_ONLY_PREFERENCES} />;
     case '/guides':
-      return <GuidesPage onNavigate={noop} cookieConsent="essential" />;
+      return <GuidesPage onNavigate={noop} cookieConsent={ESSENTIAL_ONLY_PREFERENCES} />;
     case '/about':
       return <AboutPage onNavigate={noop} />;
     case '/contact':
       return <ContactPage />;
     case '/faq':
-      return <FaqPage onNavigate={noop} cookieConsent="essential" />;
+      return <FaqPage onNavigate={noop} cookieConsent={ESSENTIAL_ONLY_PREFERENCES} />;
     case '/help':
       return <HelpPage onNavigate={noop} />;
     case '/privacy-policy':
@@ -55,10 +56,16 @@ function renderPage(routePath: string): React.ReactElement {
     case '/disclaimer':
       return <DisclaimerPage />;
     case '/cookie-policy':
-      return <CookiePolicyPage cookieConsent="essential" onCookieChoice={noop} />;
+      return (
+        <CookiePolicyPage
+          cookieConsent={ESSENTIAL_ONLY_PREFERENCES}
+          onSavePreferences={noop}
+          onOpenPreferences={noop}
+        />
+      );
     case '/':
     default:
-      return <HomePage onNavigate={noop} cookieConsent="essential" />;
+      return <HomePage onNavigate={noop} cookieConsent={ESSENTIAL_ONLY_PREFERENCES} />;
   }
 }
 
@@ -67,8 +74,11 @@ export function renderRoute(routePath: string): string {
     <Layout
       currentPath={routePath}
       onNavigate={noop}
-      cookieConsent="essential"
-      onCookieChoice={noop}
+      cookieConsent={ESSENTIAL_ONLY_PREFERENCES}
+      preferencesOpen={false}
+      onOpenPreferences={noop}
+      onClosePreferences={noop}
+      onSavePreferences={noop}
     >
       {renderPage(routePath)}
     </Layout>

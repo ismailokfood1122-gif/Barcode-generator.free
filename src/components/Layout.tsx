@@ -1,14 +1,19 @@
 import { useState, useEffect, type ReactNode } from 'react';
 import { Menu, X } from 'lucide-react';
 import { SITE_CONFIG, PAGE_META, getCanonicalOrigin } from '../config/siteConfig';
+import { CookieConsentBanner } from './CookieConsentBanner';
+import type { CookieConsentValue, CookiePreferences } from '../utils/consentManager';
 
-export type CookieConsentValue = 'accepted' | 'essential' | null;
+export type { CookieConsentValue, CookiePreferences };
 
 interface LayoutProps {
   currentPath: string;
   onNavigate: (path: string) => void;
   cookieConsent: CookieConsentValue;
-  onCookieChoice: (value: Exclude<CookieConsentValue, null>) => void;
+  preferencesOpen: boolean;
+  onOpenPreferences: () => void;
+  onClosePreferences: () => void;
+  onSavePreferences: (prefs: CookiePreferences) => void;
   children: ReactNode;
 }
 
@@ -24,7 +29,10 @@ export function Layout({
   currentPath,
   onNavigate,
   cookieConsent,
-  onCookieChoice,
+  preferencesOpen,
+  onOpenPreferences,
+  onClosePreferences,
+  onSavePreferences,
   children,
 }: LayoutProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -311,54 +319,26 @@ export function Layout({
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
               <span>Last updated: {SITE_CONFIG.lastUpdated}</span>
               <span aria-hidden="true">·</span>
-              <a
-                href="/cookie-policy"
-                onClick={(e) => handleLinkClick(e, '/cookie-policy')}
-                className="underline underline-offset-2 hover:text-slate-800"
+              <button
+                type="button"
+                onClick={onOpenPreferences}
+                className="underline underline-offset-2 hover:text-slate-800 cursor-pointer"
               >
                 Manage cookie preferences
-              </a>
+              </button>
             </div>
           </div>
         </div>
       </footer>
 
-      {/* Compact Cookie Consent Banner (respects mobile viewport height budget) */}
-      {cookieConsent === null && (
-        <aside
-          aria-label="Cookie preferences"
-          className="fixed bottom-0 inset-x-0 z-50 bg-white border-t border-slate-200 shadow-lg"
-        >
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-            <p className="text-xs sm:text-sm text-slate-700 leading-snug">
-              We use essential storage for your preferences. Optional advertising cookies are only enabled if you accept.{' '}
-              <a
-                href="/cookie-policy"
-                onClick={(e) => handleLinkClick(e, '/cookie-policy')}
-                className="text-blue-700 underline underline-offset-2 hover:text-blue-900 whitespace-nowrap"
-              >
-                Cookie Policy
-              </a>
-            </p>
-            <div className="flex items-center gap-2 shrink-0">
-              <button
-                type="button"
-                onClick={() => onCookieChoice('essential')}
-                className="px-3.5 py-2 text-xs font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors whitespace-nowrap"
-              >
-                Essential Only
-              </button>
-              <button
-                type="button"
-                onClick={() => onCookieChoice('accepted')}
-                className="px-3.5 py-2 text-xs font-medium text-white bg-blue-700 hover:bg-blue-800 rounded-lg transition-colors whitespace-nowrap"
-              >
-                Accept All
-              </button>
-            </div>
-          </div>
-        </aside>
-      )}
+      <CookieConsentBanner
+        cookieConsent={cookieConsent}
+        preferencesOpen={preferencesOpen}
+        onOpenPreferences={onOpenPreferences}
+        onClosePreferences={onClosePreferences}
+        onSavePreferences={onSavePreferences}
+        onNavigate={onNavigate}
+      />
     </div>
   );
 }

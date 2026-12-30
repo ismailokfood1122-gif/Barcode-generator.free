@@ -1,6 +1,12 @@
 import { useState, useEffect, useCallback, lazy, Suspense } from 'react';
-import { Layout, type CookieConsentValue } from './components/Layout';
+import { Layout, type CookieConsentValue, type CookiePreferences } from './components/Layout';
 import { HomePage } from './pages/HomePage';
+import {
+  readSavedConsent,
+  saveConsentPreferences,
+  applyConsentAndLoadTags,
+  openFundingChoicesIfAvailable,
+} from './utils/consentManager';
 
 // Lazy-load secondary routes to improve initial Home page load speed
 const ScannerPage = lazy(() =>
@@ -33,8 +39,6 @@ const DisclaimerPage = lazy(() =>
 const CookiePolicyPage = lazy(() =>
   import('./pages/LegalPages').then((m) => ({ default: m.CookiePolicyPage }))
 );
-
-const COOKIE_STORAGE_KEY = 'qr_smart_hub_cookie_consent';
 
 const VALID_PATHS = new Set([
   '/',
@@ -70,16 +74,16 @@ export default function App() {
     return normalizePath(window.location.pathname);
   });
 
-  const [cookieConsent, setCookieConsent] = useState<CookieConsentValue>(() => {
-    if (typeof window === 'undefined') return null;
-    try {
-      const saved = window.localStorage.getItem(COOKIE_STORAGE_KEY);
-      if (saved === 'accepted' || saved === 'essential') return saved;
-    } catch {
-      // Storage unavailable
+  const [cookieConsent, setCookieConsent] = useState<CookieConsentValue>(() => readSavedConsent());
+  const [preferencesOpen, setPreferencesOpen] = useState(false);
+
+  // Apply previously saved consent on mount (loads GTM / AdSense only if already granted)
+  useEffect(() => {
+    if (cookieConsent) {
+      applyConsentAndLoadTags(cookieConsent);
     }
-    return null;
-  });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   useEffect(() => {
     const handlePopState = () => {
@@ -99,13 +103,20 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
-  const handleCookieChoice = useCallback((value: Exclude<CookieConsentValue, null>) => {
-    setCookieConsent(value);
-    try {
-      window.localStorage.setItem(COOKIE_STORAGE_KEY, value);
-    } catch {
-      // Ignore storage errors
+  const handleSavePreferences = useCallback((prefs: CookiePreferences) => {
+    setCookieConsent(prefs);
+    saveConsentPreferences(prefs);
+    applyConsentAndLoadTags(prefs);
+  }, []);
+
+  const handleOpenPreferences = useCallback(() => {
+    if (!openFundingChoicesIfAvailable()) {
+      setPreferencesOpen(true);
     }
+  }, []);
+
+  const handleClosePreferences = useCallback(() => {
+    setPreferencesOpen(false);
   }, []);
 
   const renderPage = () => {
@@ -132,7 +143,8 @@ export default function App() {
         return (
           <CookiePolicyPage
             cookieConsent={cookieConsent}
-            onCookieChoice={handleCookieChoice}
+            onSavePreferences={handleSavePreferences}
+            onOpenPreferences={handleOpenPreferences}
           />
         );
       case '/':
@@ -146,7 +158,10 @@ export default function App() {
       currentPath={currentPath}
       onNavigate={handleNavigate}
       cookieConsent={cookieConsent}
-      onCookieChoice={handleCookieChoice}
+      preferencesOpen={preferencesOpen}
+      onOpenPreferences={handleOpenPreferences}
+      onClosePreferences={handleClosePreferences}
+      onSavePreferences={handleSavePreferences}
     >
       <Suspense fallback={<PageLoadingFallback />}>
         {renderPage()}

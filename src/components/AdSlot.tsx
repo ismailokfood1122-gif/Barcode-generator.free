@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { SITE_CONFIG } from '../config/siteConfig';
-import type { CookieConsentValue } from './Layout';
+import { hasAdvertisingConsent, type CookieConsentValue } from '../utils/consentManager';
 
 interface AdSlotProps {
   slotId?: string;
@@ -8,12 +8,6 @@ interface AdSlotProps {
   format?: 'horizontal' | 'rectangle';
   cookieConsent: CookieConsentValue;
   className?: string;
-}
-
-declare global {
-  interface Window {
-    adsbygoogle?: unknown[];
-  }
 }
 
 export function AdSlot({
@@ -28,7 +22,7 @@ export function AdSlot({
   const canRenderLiveAd =
     Boolean(client) &&
     Boolean(slotId) &&
-    cookieConsent === 'accepted';
+    hasAdvertisingConsent(cookieConsent);
 
   useEffect(() => {
     if (!canRenderLiveAd || pushedRef.current) return;
