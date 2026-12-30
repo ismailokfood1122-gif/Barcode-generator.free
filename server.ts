@@ -25,23 +25,6 @@ const SITEMAP_PATHS = [
   { path: '/cookie-policy', changefreq: 'yearly', priority: '0.5' },
 ];
 
-// Simple in-memory per-IP rate limiter for contact endpoint
-const contactHits = new Map<string, number[]>();
-const RATE_WINDOW_MS = 15 * 60 * 1000;
-const RATE_MAX_REQUESTS = 6;
-
-function isRateLimited(ip: string): boolean {
-  const now = Date.now();
-  const timestamps = (contactHits.get(ip) || []).filter((t) => now - t < RATE_WINDOW_MS);
-  if (timestamps.length >= RATE_MAX_REQUESTS) {
-    contactHits.set(ip, timestamps);
-    return true;
-  }
-  timestamps.push(now);
-  contactHits.set(ip, timestamps);
-  return false;
-}
-
 function escapeHtmlAttr(value: string): string {
   return value
     .replace(/&/g, '&amp;')
@@ -132,101 +115,6 @@ async function startServer() {
     ).join('\n');
     const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
     res.type('application/xml').send(xml);
-  });
-
-  // Honest contact form API endpoint
-  app.post('/api/contact', async (req, res) => {
-    const clientIp = req.ip || 'unknown';
-    if (isRateLimited(clientIp)) {
-      res.status(429).json({
-        delivered: false,
-        error: 'Too many requests. Please wait a few minutes before submitting again.',
-      });
-      return;
-    }
-
-    const body = req.body as Record<string, unknown> | undefined;
-    if (!body || typeof body !== 'object') {
-      res.status(400).json({ delivered: false, error: 'Invalid request body.' });
-      return;
-    }
-
-    const websiteHoneypot = typeof body.website === 'string' ? body.website.trim() : '';
-    if (websiteHoneypot) {
-      res.status(400).json({ delivered: false, error: 'Submission rejected.' });
-      return;
-    }
-
-    const fullName = typeof body.fullName === 'string' ? body.fullName.trim() : '';
-    const email = typeof body.email === 'string' ? body.email.trim() : '';
-    const subject = typeof body.subject === 'string' ? body.subject.trim() : '';
-    const message = typeof body.message === 'string' ? body.message.trim() : '';
-
-    if (fullName.length < 2 || fullName.length > 120) {
-      res.status(400).json({ delivered: false, error: 'Please provide a valid full name (2–120 characters).' });
-      return;
-    }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 200) {
-      res.status(400).json({ delivered: false, error: 'Please provide a valid email address.' });
-      return;
-    }
-    if (subject.length < 3 || subject.length > 200) {
-      res.status(400).json({ delivered: false, error: 'Please provide a subject (3–200 characters).' });
-      return;
-    }
-    if (message.length < 10 || message.length > 4000) {
-      res.status(400).json({ delivered: false, error: 'Please provide a message (10–4000 characters).' });
-      return;
-    }
-
-    const resendApiKey = (process.env.RESEND_API_KEY || '').trim();
-    const toEmail = (process.env.CONTACT_TO_EMAIL || '').trim();
-    const fromEmail = (process.env.CONTACT_FROM_EMAIL || '').trim();
-
-    if (!resendApiKey || !toEmail || !fromEmail) {
-      res.status(503).json({
-        delivered: false,
-        configured: false,
-        message:
-          'Server email delivery is not configured yet (RESEND_API_KEY, CONTACT_TO_EMAIL, and CONTACT_FROM_EMAIL are empty). Your message was not sent automatically—please use the Copy Message or Open in Email App buttons below.',
-      });
-      return;
-    }
-
-    try {
-      const emailResponse = await fetch('https://api.resend.com/emails', {
-        method: 'POST',
-        headers: {
-          Authorization: `Bearer ${resendApiKey}`,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          from: fromEmail,
-          to: [toEmail],
-          reply_to: email,
-          subject: `[QR Smart Hub Contact] ${subject}`,
-          text: `From: ${fullName} <${email}>\nSubject: ${subject}\n\n${message}`,
-        }),
-      });
-
-      if (!emailResponse.ok) {
-        res.status(502).json({
-          delivered: false,
-          error: 'The email provider rejected the message. Please try emailing us directly.',
-        });
-        return;
-      }
-
-      res.status(200).json({
-        delivered: true,
-        message: 'Thank you. Your message has been sent successfully.',
-      });
-    } catch {
-      res.status(502).json({
-        delivered: false,
-        error: 'Could not connect to the email provider. Please try again later or email us directly.',
-      });
-    }
   });
 
   if (!isProduction) {

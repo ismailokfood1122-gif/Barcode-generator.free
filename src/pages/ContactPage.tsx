@@ -6,17 +6,43 @@ export function ContactPage() {
   const [copiedEmail, setCopiedEmail] = useState(false);
 
   const contactEmail = SITE_CONFIG.contactEmail || 'Tiktokfistvarljani@gmail.com';
+  const plainMailtoHref = `mailto:${contactEmail}`;
   const mailtoHref = `mailto:${contactEmail}?subject=${encodeURIComponent(
     `${SITE_CONFIG.brandName} Support Inquiry`
   )}`;
 
   const handleCopyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(contactEmail);
+    let copied = false;
+    if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
+      try {
+        await navigator.clipboard.writeText(contactEmail);
+        copied = true;
+      } catch {
+        copied = false;
+      }
+    }
+
+    if (!copied && typeof document !== 'undefined') {
+      try {
+        const helper = document.createElement('textarea');
+        helper.value = contactEmail;
+        helper.setAttribute('readonly', '');
+        helper.style.position = 'fixed';
+        helper.style.opacity = '0';
+        helper.style.pointerEvents = 'none';
+        document.body.appendChild(helper);
+        helper.focus();
+        helper.select();
+        copied = document.execCommand('copy');
+        document.body.removeChild(helper);
+      } catch {
+        copied = false;
+      }
+    }
+
+    if (copied) {
       setCopiedEmail(true);
-      setTimeout(() => setCopiedEmail(false), 2000);
-    } catch {
-      // Clipboard unavailable
+      window.setTimeout(() => setCopiedEmail(false), 2000);
     }
   };
 
@@ -34,7 +60,7 @@ export function ContactPage() {
       {/* Direct Contact Details Card (no web form) */}
       <section
         aria-labelledby="direct-contact-heading"
-        className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-6"
+        className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-8 space-y-6"
       >
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pb-6 border-b border-slate-200">
           <div>
@@ -44,10 +70,10 @@ export function ContactPage() {
             </h2>
           </div>
 
-          <div>
+          <div className="min-w-0">
             <p className="text-xs font-medium text-slate-500">Direct Support Email</p>
             <a
-              href={mailtoHref}
+              href={plainMailtoHref}
               className="mt-1 inline-block text-base sm:text-lg font-semibold text-blue-700 hover:text-blue-900 underline underline-offset-4 break-all"
             >
               {contactEmail}
@@ -58,7 +84,7 @@ export function ContactPage() {
         <div className="flex flex-col sm:flex-row sm:items-center gap-3">
           <a
             href={mailtoHref}
-            className="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-2.5 text-sm font-medium text-white bg-blue-700 hover:bg-blue-800 rounded-lg transition-colors whitespace-nowrap"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 text-sm font-medium text-white bg-blue-700 hover:bg-blue-800 rounded-lg transition-colors"
           >
             <Mail className="w-4 h-4 shrink-0" aria-hidden="true" />
             <span>Email {SITE_CONFIG.operatorName}</span>
@@ -67,7 +93,7 @@ export function ContactPage() {
           <button
             type="button"
             onClick={handleCopyEmail}
-            className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 text-sm font-medium text-slate-800 bg-white border border-slate-300 hover:border-blue-600 hover:text-blue-700 rounded-lg transition-colors whitespace-nowrap"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 text-sm font-medium text-slate-800 bg-white border border-slate-300 hover:border-blue-600 hover:text-blue-700 rounded-lg transition-colors"
           >
             {copiedEmail ? (
               <>

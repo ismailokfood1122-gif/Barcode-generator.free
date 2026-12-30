@@ -52,6 +52,7 @@ const VALID_PATHS = new Set([
 
 function normalizePath(pathname: string): string {
   const cleaned = pathname.replace(/\/+$/, '') || '/';
+  if (cleaned === '/contact-us') return '/contact';
   return VALID_PATHS.has(cleaned) ? cleaned : '/';
 }
 

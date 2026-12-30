@@ -17,7 +17,7 @@ const NAV_LINKS = [
   { label: 'Scanner', path: '/scanner' },
   { label: 'Guides', path: '/guides' },
   { label: 'FAQ', path: '/faq' },
-  { label: 'Contact', path: '/contact' },
+  { label: 'Contact Us', path: '/contact' },
 ];
 
 export function Layout({
@@ -107,7 +107,7 @@ export function Layout({
           {/* Zone 2: Clean single-line text nav links */}
           <nav
             aria-label="Primary Navigation"
-            className="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600"
+            className="hidden md:flex items-center gap-5 lg:gap-7 text-sm font-medium text-slate-600"
           >
             {NAV_LINKS.map((item) => {
               const active = currentPath === item.path;
