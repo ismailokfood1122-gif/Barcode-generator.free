@@ -144,12 +144,23 @@ async function startServer() {
     const indexPath = path.resolve(distDir, 'index.html');
 
     app.use(express.static(distDir, { index: false }));
-    app.get('*', (_req, res) => {
-      if (!fs.existsSync(indexPath)) {
+    app.get('*', (req, res) => {
+      const cleaned = (req.path || '/').replace(/\/+$/, '') || '/';
+      const mapped = cleaned === '/contact-us' ? '/contact' : cleaned;
+      let targetPath = indexPath;
+
+      if (mapped !== '/' && /^\/[a-z0-9-]+$/.test(mapped)) {
+        const candidate = path.resolve(distDir, `${mapped.slice(1)}.html`);
+        if (candidate.startsWith(distDir + path.sep) && fs.existsSync(candidate)) {
+          targetPath = candidate;
+        }
+      }
+
+      if (!fs.existsSync(targetPath)) {
         res.status(404).send('Build output not found. Run npm run build first.');
         return;
       }
-      const rawHtml = fs.readFileSync(indexPath, 'utf-8');
+      const rawHtml = fs.readFileSync(targetPath, 'utf-8');
       res.status(200).set({ 'Content-Type': 'text/html; charset=utf-8' }).end(injectVerificationMeta(rawHtml));
     });
   }

@@ -1,5 +1,18 @@
 {
+  "cleanUrls": true,
+  "trailingSlash": false,
   "rewrites": [
+    { "source": "/scanner", "destination": "/scanner.html" },
+    { "source": "/guides", "destination": "/guides.html" },
+    { "source": "/about", "destination": "/about.html" },
+    { "source": "/contact", "destination": "/contact.html" },
+    { "source": "/contact-us", "destination": "/contact.html" },
+    { "source": "/faq", "destination": "/faq.html" },
+    { "source": "/help", "destination": "/help.html" },
+    { "source": "/privacy-policy", "destination": "/privacy-policy.html" },
+    { "source": "/terms", "destination": "/terms.html" },
+    { "source": "/disclaimer", "destination": "/disclaimer.html" },
+    { "source": "/cookie-policy", "destination": "/cookie-policy.html" },
     {
       "source": "/((?!api/|assets/|ads\\.txt$|sitemap\\.xml$|robots\\.txt$|favicon\\.ico$).*)",
       "destination": "/index.html"
