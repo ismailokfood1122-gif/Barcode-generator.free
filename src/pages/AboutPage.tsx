@@ -88,19 +88,28 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
       </section>
 
       <div className="bg-slate-50 border border-slate-200 rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-        <div className="space-y-1">
+        <div className="space-y-1.5">
           <p className="text-sm font-medium text-slate-900">
             Operated by {SITE_CONFIG.operatorName}
           </p>
           <p className="text-sm text-slate-600">
-            Questions or bug reports? Email{' '}
+            Support:{' '}
             <a
               href={`mailto:${SITE_CONFIG.contactEmail}`}
               className="text-blue-700 hover:underline break-all"
             >
               {SITE_CONFIG.contactEmail}
-            </a>{' '}
-            or visit our Contact page.
+            </a>
+            {' · '}Privacy:{' '}
+            <a
+              href={`mailto:${SITE_CONFIG.privacyEmail}`}
+              className="text-blue-700 hover:underline break-all"
+            >
+              {SITE_CONFIG.privacyEmail}
+            </a>
+          </p>
+          <p className="text-xs text-slate-500">
+            Last updated: {SITE_CONFIG.lastUpdated}
           </p>
         </div>
         <a
@@ -109,7 +118,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
             e.preventDefault();
             onNavigate('/contact');
           }}
-          className="px-4 py-2.5 text-sm font-medium text-white bg-blue-700 hover:bg-blue-800 rounded-lg transition-colors whitespace-nowrap shrink-0 text-center"
+          className="px-4 py-2.5 min-h-[44px] inline-flex items-center justify-center text-sm font-medium text-white bg-blue-700 hover:bg-blue-800 rounded-lg transition-colors whitespace-nowrap shrink-0 text-center"
         >
           Contact Us
         </a>

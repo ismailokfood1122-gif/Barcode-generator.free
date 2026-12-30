@@ -1,6 +1,7 @@
 import { ArrowRight } from 'lucide-react';
 import { QrGenerator } from '../components/QrGenerator';
 import { AdSlot } from '../components/AdSlot';
+import { SITE_CONFIG } from '../config/siteConfig';
 import type { CookieConsentValue } from '../components/Layout';
 
 interface HomePageProps {
@@ -238,6 +239,163 @@ export function HomePage({ onNavigate, cookieConsent }: HomePageProps) {
               </span>
             </a>
           ))}
+        </div>
+      </section>
+
+      {/* About the Website & Operator Transparency Section (verified project info only) */}
+      <section
+        id="about-website"
+        aria-labelledby="about-website-heading"
+        className="max-w-6xl mx-auto px-4 sm:px-6 mt-16"
+      >
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start border-t border-slate-200 pt-12">
+          <div className="lg:col-span-7 space-y-4">
+            <h2
+              id="about-website-heading"
+              className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900"
+            >
+              About {SITE_CONFIG.brandName}
+            </h2>
+            <p className="text-base text-slate-700 leading-relaxed">
+              {SITE_CONFIG.brandName} is a free, browser-based utility website created to help individuals and businesses generate, customize, and scan static QR codes without sign-ups, subscriptions, or server-side storage of QR content.
+            </p>
+            <p className="text-base text-slate-700 leading-relaxed">
+              Every tool on this website runs directly inside your desktop or mobile web browser so your encoded links, Wi-Fi details, contact cards, and uploaded logo images stay on your device:
+            </p>
+            <ul className="list-disc pl-5 space-y-2 text-sm sm:text-base text-slate-700 leading-relaxed">
+              <li>
+                <strong>QR Code Generator:</strong> Build static QR codes for URLs, plain text, phone numbers, email drafts, Wi-Fi networks, WhatsApp links, vCard 3.0 contacts, and Google Maps links—with color controls, optional center logos, automatic Level H error correction, and PNG, JPG, or SVG downloads.
+              </li>
+              <li>
+                <strong>QR Code Scanner:</strong> Decode QR codes from your device camera or uploaded image files locally in your browser, with link-scheme safety checks before opening external addresses.
+              </li>
+              <li>
+                <strong>Guides &amp; Reference Pages:</strong> Practical tutorials covering static vs. dynamic QR codes, print sizing, error correction, safe scanning, plus FAQ and Help &amp; Support documentation.
+              </li>
+            </ul>
+            <div className="pt-2 flex flex-col sm:flex-row sm:flex-wrap gap-3">
+              <a
+                href="/about"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('/about');
+                }}
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 text-sm font-medium text-white bg-blue-700 hover:bg-blue-800 rounded-lg transition-colors whitespace-nowrap"
+              >
+                <span>About Us</span>
+                <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+              </a>
+              <a
+                href="/contact"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('/contact');
+                }}
+                className="w-full sm:w-auto inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 text-sm font-medium text-slate-800 bg-white border border-slate-300 hover:border-blue-600 hover:text-blue-700 rounded-lg transition-colors whitespace-nowrap"
+              >
+                Contact Us
+              </a>
+            </div>
+          </div>
+
+          <aside
+            aria-labelledby="website-owner-heading"
+            className="lg:col-span-5 bg-slate-50 border border-slate-200 rounded-2xl p-5 sm:p-7 space-y-5"
+          >
+            <div>
+              <h3
+                id="website-owner-heading"
+                className="text-lg font-semibold text-slate-900"
+              >
+                Website Operator &amp; Transparency
+              </h3>
+              <p className="mt-1 text-sm text-slate-600 leading-relaxed">
+                Verified publishing and contact details for this site.
+              </p>
+            </div>
+
+            <dl className="divide-y divide-slate-200 text-sm">
+              <div className="py-3 flex flex-col sm:flex-row sm:justify-between gap-1 sm:gap-4">
+                <dt className="text-slate-500 shrink-0">Operator</dt>
+                <dd className="font-medium text-slate-900 sm:text-right">
+                  {SITE_CONFIG.operatorName}
+                </dd>
+              </div>
+              <div className="py-3 flex flex-col sm:flex-row sm:justify-between gap-1 sm:gap-4">
+                <dt className="text-slate-500 shrink-0">Website</dt>
+                <dd className="font-medium text-slate-900 sm:text-right break-all">
+                  {SITE_CONFIG.siteUrl.replace(/^https?:\/\//, '')}
+                </dd>
+              </div>
+              <div className="py-3 flex flex-col sm:flex-row sm:justify-between gap-1 sm:gap-4">
+                <dt className="text-slate-500 shrink-0">Support email</dt>
+                <dd className="sm:text-right">
+                  <a
+                    href={`mailto:${SITE_CONFIG.contactEmail}`}
+                    className="font-medium text-blue-700 hover:text-blue-900 underline underline-offset-2 break-all"
+                  >
+                    {SITE_CONFIG.contactEmail}
+                  </a>
+                </dd>
+              </div>
+              <div className="py-3 flex flex-col sm:flex-row sm:justify-between gap-1 sm:gap-4">
+                <dt className="text-slate-500 shrink-0">Privacy email</dt>
+                <dd className="sm:text-right">
+                  <a
+                    href={`mailto:${SITE_CONFIG.privacyEmail}`}
+                    className="font-medium text-blue-700 hover:text-blue-900 underline underline-offset-2 break-all"
+                  >
+                    {SITE_CONFIG.privacyEmail}
+                  </a>
+                </dd>
+              </div>
+              <div className="py-3 flex flex-col sm:flex-row sm:justify-between gap-1 sm:gap-4">
+                <dt className="text-slate-500 shrink-0">Tool processing</dt>
+                <dd className="font-medium text-slate-900 sm:text-right">
+                  Local in your browser
+                </dd>
+              </div>
+              <div className="py-3 flex flex-col sm:flex-row sm:justify-between gap-1 sm:gap-4">
+                <dt className="text-slate-500 shrink-0">Last updated</dt>
+                <dd className="font-medium text-slate-900 sm:text-right">
+                  {SITE_CONFIG.lastUpdated}
+                </dd>
+              </div>
+            </dl>
+
+            <div className="pt-1 flex flex-wrap gap-x-4 gap-y-2 text-xs text-slate-600">
+              <a
+                href="/privacy-policy"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('/privacy-policy');
+                }}
+                className="text-blue-700 underline underline-offset-2 hover:text-blue-900"
+              >
+                Privacy Policy
+              </a>
+              <a
+                href="/cookie-policy"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('/cookie-policy');
+                }}
+                className="text-blue-700 underline underline-offset-2 hover:text-blue-900"
+              >
+                Cookie Policy
+              </a>
+              <a
+                href="/terms"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('/terms');
+                }}
+                className="text-blue-700 underline underline-offset-2 hover:text-blue-900"
+              >
+                Terms &amp; Conditions
+              </a>
+            </div>
+          </aside>
         </div>
       </section>
 
