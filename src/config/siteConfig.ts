@@ -5,6 +5,7 @@ export const SITE_CONFIG = {
   tagline: 'Free browser-based QR code generator and scanner.',
   siteUrl: env.VITE_SITE_URL?.trim() || 'https://barcode-generator-free.vercel.app',
   contactEmail: env.VITE_CONTACT_EMAIL?.trim() || 'Tiktokfistvarljani@gmail.com',
+  privacyEmail: 'Ismailokfood1122@gmail.com',
   adsenseClient: env.VITE_GOOGLE_ADSENSE_CLIENT?.trim() || '',
   gtmContainerId: 'GTM-P5XPQM3D',
   adsensePublisherId: 'ca-pub-3549005734468126',
@@ -65,7 +66,7 @@ export const PAGE_META: Record<string, PageMeta> = {
     path: '/privacy-policy',
     title: 'Privacy Policy | QR Smart Hub',
     description:
-      'Accurate privacy policy explaining local in-browser QR processing, camera usage, direct email support, Google Tag Manager, cookies, and Google AdSense disclosures.',
+      'Privacy Policy explaining local browser QR processing, camera access, cookies, Google AdSense, Google Tag Manager, Google Fonts, data security, and privacy contact details.',
   },
   '/terms': {
     path: '/terms',

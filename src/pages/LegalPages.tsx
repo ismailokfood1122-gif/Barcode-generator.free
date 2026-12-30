@@ -18,76 +18,135 @@ function LegalHeader({ title, summary }: { title: string; summary: string }) {
 }
 
 export function PrivacyPolicyPage({ onNavigate }: LegalNavProps) {
+  const privacyEmail = SITE_CONFIG.privacyEmail;
+
   return (
-    <article className="max-w-4xl mx-auto px-4 sm:px-6 py-12 sm:py-16 space-y-8 text-sm sm:text-base text-slate-700 leading-relaxed">
+    <article className="max-w-4xl mx-auto px-4 sm:px-6 py-10 sm:py-16 space-y-8 text-sm sm:text-base text-slate-700 leading-relaxed overflow-x-clip">
       <LegalHeader
         title="Privacy Policy"
-        summary={`How ${SITE_CONFIG.brandName} handles data when you generate QR codes, scan images or camera feeds, manage cookies, or contact our team by email.`}
+        summary={`This Privacy Policy describes how ${SITE_CONFIG.brandName} handles information when you generate or scan QR codes, browse our pages, use cookie controls, or contact us by email.`}
       />
 
-      <section className="space-y-3">
-        <h2 className="text-xl font-bold text-slate-900">1. Local QR Code Processing</h2>
-        <p>
-          QR codes created on {SITE_CONFIG.brandName}—including website URLs, plain text messages, phone numbers, email addresses, Wi-Fi network credentials, WhatsApp links, vCard contact details, and Google Maps links—are generated entirely inside your web browser. We do not transmit, save, or sell the data you enter into the generator.
+      <nav
+        aria-label="Privacy Policy Sections"
+        className="bg-slate-50 border border-slate-200 rounded-xl p-4 sm:p-5"
+      >
+        <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 mb-3">
+          On this page
         </p>
+        <ol className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 text-sm text-blue-700">
+          <li>
+            <a href="#information-we-collect" className="hover:underline underline-offset-2">
+              1. Information We Collect
+            </a>
+          </li>
+          <li>
+            <a href="#how-we-use-information" className="hover:underline underline-offset-2">
+              2. How We Use Information
+            </a>
+          </li>
+          <li>
+            <a href="#cookies" className="hover:underline underline-offset-2">
+              3. Cookies
+            </a>
+          </li>
+          <li>
+            <a href="#google-adsense-and-advertising" className="hover:underline underline-offset-2">
+              4. Google AdSense and Advertising
+            </a>
+          </li>
+          <li>
+            <a href="#third-party-services" className="hover:underline underline-offset-2">
+              5. Third-Party Services
+            </a>
+          </li>
+          <li>
+            <a href="#data-security" className="hover:underline underline-offset-2">
+              6. Data Security
+            </a>
+          </li>
+          <li>
+            <a href="#childrens-privacy" className="hover:underline underline-offset-2">
+              7. Children&apos;s Privacy
+            </a>
+          </li>
+          <li>
+            <a href="#external-links" className="hover:underline underline-offset-2">
+              8. External Links
+            </a>
+          </li>
+          <li>
+            <a href="#privacy-policy-updates" className="hover:underline underline-offset-2">
+              9. Privacy Policy Updates
+            </a>
+          </li>
+          <li>
+            <a href="#contact-information" className="hover:underline underline-offset-2">
+              10. Contact Information
+            </a>
+          </li>
+        </ol>
+      </nav>
+
+      <section id="information-we-collect" className="scroll-mt-24 space-y-3">
+        <h2 className="text-xl font-bold text-slate-900">1. Information We Collect</h2>
         <p>
-          Logo images uploaded for center placement are read locally into browser memory solely to render your PNG, JPG, or SVG download and are never uploaded to our servers.
+          {SITE_CONFIG.brandName} does not require user accounts, login credentials, or on-site contact forms. Below is an accurate summary of what is—and is not—processed when you use this website:
+        </p>
+        <ul className="list-disc pl-5 space-y-2">
+          <li>
+            <strong>QR Generator Content (Processed Locally):</strong> Website URLs, plain text, phone numbers, email addresses, Wi-Fi credentials, WhatsApp links, vCard details, and Google Maps links entered into the generator are processed entirely in your browser. They are not sent to or stored in an application database on our servers.
+          </li>
+          <li>
+            <strong>Custom Logo Images (Processed Locally):</strong> Any logo image you add to the center of a QR code is read into browser memory using the browser&apos;s <code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">FileReader</code> API solely to render your download and is never uploaded to our servers.
+          </li>
+          <li>
+            <strong>Camera &amp; Uploaded Scan Images (Processed Locally):</strong> When you scan using your camera, the browser requests video-only permission (no audio). Video frames and uploaded images are decoded on your device using client-side JavaScript (<code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">jsQR</code>). No photos, video recordings, or decoded results are transmitted to our servers.
+          </li>
+          <li>
+            <strong>Saved Cookie Preference:</strong> Your banner choice (<code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">accepted</code> or <code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">essential</code>) is stored locally in your browser under the <code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">localStorage</code> key <code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded break-all">qr_smart_hub_cookie_consent</code>.
+          </li>
+          <li>
+            <strong>Emails You Send Us:</strong> If you email us directly, we receive your email address, message text, and any attachments or details you choose to include.
+          </li>
+          <li>
+            <strong>Technical Hosting &amp; Third-Party Request Data:</strong> When your browser loads pages or embedded third-party scripts (listed in Section 5), our hosting provider and those third-party services may automatically receive standard HTTP request information such as your IP address, browser user agent, requested URL, referring page, and timestamp.
+          </li>
+        </ul>
+      </section>
+
+      <section id="how-we-use-information" className="scroll-mt-24 space-y-3">
+        <h2 className="text-xl font-bold text-slate-900">2. How We Use Information</h2>
+        <p>Information processed through this website is used only for the following purposes:</p>
+        <ul className="list-disc pl-5 space-y-2">
+          <li>
+            <strong>Providing the Tools:</strong> Local browser processing renders QR codes, decodes camera frames or uploaded images, and lets you copy or download results as PNG, JPG, or SVG files.
+          </li>
+          <li>
+            <strong>Remembering Your Preference:</strong> The local <code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded break-all">qr_smart_hub_cookie_consent</code> value prevents the cookie banner from reappearing on every visit and controls whether manual ad unit components on this site are permitted to initialize.
+          </li>
+          <li>
+            <strong>Responding to Support Inquiries:</strong> Direct emails sent to our support or privacy address are used solely to respond to your question, bug report, or request.
+          </li>
+          <li>
+            <strong>Site Delivery, Measurement &amp; Advertising:</strong> Standard technical request data may be used by our hosting provider to deliver pages and protect availability. Embedded third-party services (Google AdSense, Google Tag Manager, and Google Fonts) operate according to their own policies described below.
+          </li>
+        </ul>
+        <p>
+          Because we do not operate user accounts or store QR content on our servers, we do not build user profiles from QR code payloads or sell your personal information.
         </p>
       </section>
 
-      <section className="space-y-3">
-        <h2 className="text-xl font-bold text-slate-900">2. Camera Access &amp; Image Scanning</h2>
+      <section id="cookies" className="scroll-mt-24 space-y-3">
+        <h2 className="text-xl font-bold text-slate-900">3. Cookies</h2>
         <p>
-          When you use the QR Code Scanner with a camera, your browser asks for permission before activating the video feed. Video frames and uploaded images are decoded locally on your device using client-side JavaScript. We do not record video, capture photos, or transmit scanned results to a remote database.
-        </p>
-      </section>
-
-      <section className="space-y-3">
-        <h2 className="text-xl font-bold text-slate-900">3. Direct Email Support</h2>
-        <p>
-          {SITE_CONFIG.brandName} does not collect messages through an on-site contact form. If you email the {SITE_CONFIG.operatorName} directly at{' '}
-          <a href={`mailto:${SITE_CONFIG.contactEmail}`} className="text-blue-700 underline underline-offset-2 break-all">
-            {SITE_CONFIG.contactEmail}
-          </a>
-          , we use your email address and message solely to reply to your inquiry and never sell or share it with advertisers.
-        </p>
-      </section>
-
-      <section className="space-y-3">
-        <h2 className="text-xl font-bold text-slate-900">4. Google Tag Manager &amp; Measurement</h2>
-        <p>
-          {SITE_CONFIG.brandName} includes Google Tag Manager (<code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">{SITE_CONFIG.gtmContainerId}</code>) to manage site measurement and technical tag delivery. Tags loaded through Tag Manager (such as Google Analytics when configured) may collect standard non-sensitive usage metrics like page views, browser type, device category, and general referral sources to help improve performance and content quality.
-        </p>
-      </section>
-
-      <section className="space-y-3">
-        <h2 className="text-xl font-bold text-slate-900">5. Cookies &amp; Google AdSense Advertising</h2>
-        <p>
-          We store your cookie preference locally in your browser so we can remember whether you accepted optional cookies or selected essential storage only.
+          Our own application code does not set first-party tracking cookies. It uses one browser <code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">localStorage</code> entry (<code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded break-all">qr_smart_hub_cookie_consent</code>) to store your cookie banner selection. QR payloads, Wi-Fi passwords, vCards, and uploaded logos are never saved in cookies or persistent browser storage.
         </p>
         <p>
-          This website integrates Google AdSense (<code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">{SITE_CONFIG.adsensePublisherId}</code>). Third-party vendors, including Google, use cookies to serve ads based on a user&apos;s prior visits to this website or other websites. Google&apos;s use of advertising cookies enables it and its partners to serve ads to users based on their visit to this site and/or other sites on the Internet.
+          However, third-party scripts loaded in the site&apos;s HTML header—specifically Google Tag Manager (<code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">{SITE_CONFIG.gtmContainerId}</code>) and Google AdSense (<code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">{SITE_CONFIG.adsensePublisherId}</code>)—load when the page opens and may set or read cookies or similar identifiers in your browser. Please note that selecting &ldquo;Essential Only&rdquo; in our banner keeps the website&apos;s own manual ad unit components inactive, but it does not automatically block the third-party header scripts already included in the HTML document.
         </p>
         <p>
-          You may opt out of personalized advertising by visiting{' '}
-          <a
-            href="https://adssettings.google.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-blue-700 underline underline-offset-2"
-          >
-            Google Ads Settings
-          </a>
-          , or learn more about third-party advertising opt-outs at{' '}
-          <a
-            href="https://www.aboutads.info/choices/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-blue-700 underline underline-offset-2"
-          >
-            aboutads.info
-          </a>
-          . For full details on storage and consent controls, see our{' '}
+          You can review your current selection or block/clear cookies in your browser settings at any time. See our{' '}
           <a
             href="/cookie-policy"
             onClick={(e) => {
@@ -97,45 +156,195 @@ export function PrivacyPolicyPage({ onNavigate }: LegalNavProps) {
             className="text-blue-700 underline underline-offset-2"
           >
             Cookie Policy
-          </a>
-          .
+          </a>{' '}
+          for additional details and preference controls.
         </p>
       </section>
 
-      <section className="space-y-3">
-        <h2 className="text-xl font-bold text-slate-900">6. Server Logs &amp; Security</h2>
+      <section id="google-adsense-and-advertising" className="scroll-mt-24 space-y-3">
+        <h2 className="text-xl font-bold text-slate-900">4. Google AdSense and Advertising</h2>
         <p>
-          Our hosting provider (Vercel) may collect standard technical server logs such as IP address, requested URL, browser user agent, and timestamp to deliver pages reliably, prevent abuse, and maintain security.
-        </p>
-      </section>
-
-      <section className="space-y-3">
-        <h2 className="text-xl font-bold text-slate-900">7. Your Privacy Choices &amp; Contact</h2>
-        <p>
-          Depending on your region (including under GDPR, UK GDPR, or CCPA/CPRA), you may have rights to access, correct, or delete personal information you have sent directly to us, or to object to certain cookie uses. Because {SITE_CONFIG.brandName} does not require accounts or store QR content on our servers, we maintain no user profiles.
+          This website includes the Google AdSense script (<code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded break-all">{SITE_CONFIG.adsensePublisherId}</code>) and publishes an <code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">ads.txt</code> file authorizing that publisher account. Manual ad slot components in our application code are configured to render only when both an ad slot ID is provided and the visitor has accepted optional cookies in the banner; however, Google&apos;s main AdSense script is loaded in the page head on all routes.
         </p>
         <p>
-          Operator: {SITE_CONFIG.operatorName}. To reach us with privacy questions, visit our{' '}
+          Third-party vendors, including Google, use cookies to serve ads based on a user&apos;s prior visits to this website or other websites. Google&apos;s use of advertising cookies enables it and its partners to serve ads to users based on their visit to this site and/or other sites on the Internet.
+        </p>
+        <p>
+          You can opt out of personalized advertising by visiting{' '}
           <a
-            href="/contact"
-            onClick={(e) => {
-              e.preventDefault();
-              onNavigate('/contact');
-            }}
+            href="https://adssettings.google.com"
+            target="_blank"
+            rel="noopener noreferrer"
             className="text-blue-700 underline underline-offset-2"
           >
-            Contact Us page
+            Google Ads Settings
           </a>
-          {SITE_CONFIG.contactEmail ? (
-            <>
-              {' '}or email{' '}
-              <a href={`mailto:${SITE_CONFIG.contactEmail}`} className="text-blue-700 underline underline-offset-2 break-all">
-                {SITE_CONFIG.contactEmail}
-              </a>
-            </>
-          ) : null}
+          , manage third-party advertising cookies at{' '}
+          <a
+            href="https://www.aboutads.info/choices/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-blue-700 underline underline-offset-2"
+          >
+            aboutads.info
+          </a>
+          , or review{' '}
+          <a
+            href="https://policies.google.com/technologies/ads"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-blue-700 underline underline-offset-2"
+          >
+            how Google uses information from sites that use its services
+          </a>
           .
         </p>
+      </section>
+
+      <section id="third-party-services" className="scroll-mt-24 space-y-3">
+        <h2 className="text-xl font-bold text-slate-900">5. Third-Party Services</h2>
+        <p>
+          The following third-party services and integrations are actually referenced in this project&apos;s code and configuration:
+        </p>
+        <div className="overflow-x-auto border border-slate-200 rounded-xl">
+          <table className="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr className="bg-slate-50 border-b border-slate-200 text-slate-900">
+                <th className="py-3 px-4 font-semibold">Service</th>
+                <th className="py-3 px-4 font-semibold">Actual Role on This Site</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-200">
+              <tr>
+                <td className="py-3 px-4 font-medium text-slate-900 align-top">Google AdSense</td>
+                <td className="py-3 px-4 text-slate-700">
+                  Loaded in the HTML head (<code className="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">{SITE_CONFIG.adsensePublisherId}</code>) for advertising integration and verification.
+                </td>
+              </tr>
+              <tr>
+                <td className="py-3 px-4 font-medium text-slate-900 align-top">Google Tag Manager</td>
+                <td className="py-3 px-4 text-slate-700">
+                  Loaded in the HTML head and <code className="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">&lt;noscript&gt;</code> fallback (<code className="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">{SITE_CONFIG.gtmContainerId}</code>). Any analytics or other tags configured inside the external Tag Manager container are not defined inside this codebase, so their specific settings cannot be listed here.
+                </td>
+              </tr>
+              <tr>
+                <td className="py-3 px-4 font-medium text-slate-900 align-top">Google Fonts</td>
+                <td className="py-3 px-4 text-slate-700">
+                  Stylesheets and webfonts are loaded from <code className="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded break-all">fonts.googleapis.com</code> and <code className="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded break-all">fonts.gstatic.com</code> to display site typography.
+                </td>
+              </tr>
+              <tr>
+                <td className="py-3 px-4 font-medium text-slate-900 align-top">Google Search Console</td>
+                <td className="py-3 px-4 text-slate-700">
+                  A static HTML <code className="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">google-site-verification</code> meta tag is used strictly to verify domain ownership. It does not run tracking scripts in visitor browsers.
+                </td>
+              </tr>
+              <tr>
+                <td className="py-3 px-4 font-medium text-slate-900 align-top">Hosting Provider</td>
+                <td className="py-3 px-4 text-slate-700">
+                  Production routing is configured for Vercel (<code className="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">vercel.json</code>). Hosting providers may keep standard server logs (such as IP address, browser type, and timestamps) to serve pages and mitigate abuse; exact log retention periods are governed by the host.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          For Google&apos;s own data handling practices, please review the{' '}
+          <a
+            href="https://policies.google.com/privacy"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-blue-700 underline underline-offset-2"
+          >
+            Google Privacy Policy
+          </a>
+          .
+        </p>
+      </section>
+
+      <section id="data-security" className="scroll-mt-24 space-y-3">
+        <h2 className="text-xl font-bold text-slate-900">6. Data Security</h2>
+        <p>
+          We reduce exposure by designing the core QR generator and scanner tools to run locally in your web browser without user accounts, server-side message forms, or a database storing QR content.
+        </p>
+        <p>
+          The application&apos;s Express server also sends standard HTTP headers (<code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">X-Content-Type-Options: nosniff</code> and <code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">Referrer-Policy: strict-origin-when-cross-origin</code>), and the QR scanner blocks potentially unsafe link schemes (such as <code className="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">javascript:</code>, <code className="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">vbscript:</code>, <code className="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">data:</code>, and <code className="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">file:</code>) from becoming clickable links.
+        </p>
+        <p>
+          Please remember that no method of transmitting or storing information over the internet—including email messages or third-party scripts—is completely immune to security risks. We do not claim any third-party security certifications or guarantee absolute security. Avoid emailing sensitive passwords, private keys, or financial information.
+        </p>
+      </section>
+
+      <section id="childrens-privacy" className="scroll-mt-24 space-y-3">
+        <h2 className="text-xl font-bold text-slate-900">7. Children&apos;s Privacy</h2>
+        <p>
+          {SITE_CONFIG.brandName} is a general-purpose utility website and is not directed specifically to children under the age of 13 (or the minimum age required under applicable local law). We do not knowingly collect personal information from children through accounts, registrations, or on-site forms.
+        </p>
+        <p>
+          If you are a parent or guardian and believe a child has provided personal information to us by email, please contact us at{' '}
+          <a
+            href={`mailto:${privacyEmail}`}
+            className="text-blue-700 underline underline-offset-2 break-all"
+          >
+            {privacyEmail}
+          </a>{' '}
+          so we can review and delete that correspondence from our inbox.
+        </p>
+      </section>
+
+      <section id="external-links" className="scroll-mt-24 space-y-3">
+        <h2 className="text-xl font-bold text-slate-900">8. External Links</h2>
+        <p>
+          This website includes links to external resources (such as Google Ads Settings, Google Privacy Policy, and aboutads.info), and QR codes created or scanned with our tools may contain links to third-party websites, WhatsApp chats, Google Maps locations, phone numbers, or email drafts that we do not own or operate.
+        </p>
+        <p>
+          Always verify a scanned destination before opening it. Once you leave {SITE_CONFIG.brandName}, the privacy policies and security practices of the external website or service apply. We are not responsible for the content, availability, or privacy practices of third-party sites.
+        </p>
+      </section>
+
+      <section id="privacy-policy-updates" className="scroll-mt-24 space-y-3">
+        <h2 className="text-xl font-bold text-slate-900">9. Privacy Policy Updates</h2>
+        <p>
+          We may update this Privacy Policy from time to time to reflect changes to our website tools, embedded third-party scripts, or legal obligations. Any revisions will be posted on this page (<code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">/privacy-policy</code>) with an updated &ldquo;Last updated&rdquo; date displayed at the top of the page.
+        </p>
+        <p>
+          We encourage visitors to review this page periodically to stay informed about current practices.
+        </p>
+      </section>
+
+      <section id="contact-information" className="scroll-mt-24 space-y-3">
+        <h2 className="text-xl font-bold text-slate-900">10. Contact Information</h2>
+        <p>
+          If you have questions about this Privacy Policy, your data rights under applicable laws in your region, or a request regarding emails you have sent us, please contact us directly:
+        </p>
+        <div className="bg-slate-50 border border-slate-200 rounded-xl p-5 sm:p-6 space-y-2">
+          <p className="text-slate-900">
+            <span className="font-semibold">Website Operator:</span> {SITE_CONFIG.operatorName}
+          </p>
+          <p className="text-slate-900">
+            <span className="font-semibold">Privacy Contact Email:</span>{' '}
+            <a
+              href={`mailto:${privacyEmail}`}
+              className="text-blue-700 font-medium underline underline-offset-2 break-all"
+            >
+              {privacyEmail}
+            </a>
+          </p>
+          <p className="text-sm text-slate-600 pt-1">
+            You can also visit our{' '}
+            <a
+              href="/contact"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('/contact');
+              }}
+              className="text-blue-700 underline underline-offset-2"
+            >
+              Contact Us
+            </a>{' '}
+            page for general support details.
+          </p>
+        </div>
       </section>
     </article>
   );
